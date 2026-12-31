@@ -1,0 +1,607 @@
+# Czech translations for PV.OrchardCore.AI.Core
+msgid ""
+msgstr ""
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"Project-Id-Version: PV.OrchardCore.AI.Core 3.0.1\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Czech\n"
+"Language: cs_CZ\n"
+
+# Admin menu
+# „Settings“ musí odpovídat klíči i překladu OrchardCore 3, jinak vznikne druhá skupina menu.
+msgctxt "PV.OrchardCore.AI.Core.AdminMenu"
+msgid "Settings"
+msgstr "Nastavení"
+
+msgctxt "PV.OrchardCore.AI.Core.AdminMenu"
+msgid "Artificial Intelligence"
+msgstr "Umělá inteligence"
+
+msgctxt "PV.OrchardCore.AI.Core.AdminMenu"
+msgid "Connections"
+msgstr "Připojení"
+
+msgctxt "PV.OrchardCore.AI.Core.AdminMenu"
+msgid "Batches"
+msgstr "Dávky"
+
+msgctxt "PV.OrchardCore.AI.Core.AdminMenu"
+msgid "Test"
+msgstr "Test"
+
+# Test controller
+msgctxt "PV.OrchardCore.AI.Core.Controllers.TestController"
+msgid "Pending batches have been checked."
+msgstr "Rozpracované dávky byly zkontrolovány."
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.TestController"
+msgid "The test batch has been submitted. Results usually arrive within minutes, at the latest within 24 hours."
+msgstr "Testovací dávka byla odeslána. Výsledky obvykle dorazí během minut, nejpozději do 24 hodin."
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.TestController"
+msgid "The test batch could not be submitted: {0}"
+msgstr "Testovací dávku se nepodařilo odeslat: {0}"
+
+# Views/Test/Index
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "AI test"
+msgstr "Test AI"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Checks that the connections and enabled models work. Only models enabled in the catalog are offered."
+msgstr "Ověření, že připojení a povolené modely fungují. Nabízejí se jen modely povolené v katalogu."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Duration: {0} ms"
+msgstr "Doba: {0} ms"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Chat"
+msgstr "Chat"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Model"
+msgstr "Model"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Prompt"
+msgstr "Prompt"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Send"
+msgstr "Odeslat"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Embedding"
+msgstr "Embedding"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Text"
+msgstr "Text"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Generate"
+msgstr "Vytvořit"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Chat batch (2 requests)"
+msgstr "Chatová dávka (2 požadavky)"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Embedding batch (2 documents)"
+msgstr "Embeddingová dávka (2 dokumenty)"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Model with batch support"
+msgstr "Model s podporou dávek"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Submit batch"
+msgstr "Odeslat dávku"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Test batches"
+msgstr "Testovací dávky"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Check batches now"
+msgstr "Zkontrolovat dávky hned"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Otherwise they are checked automatically every 5 minutes."
+msgstr "Jinak se kontrolují automaticky každých 5 minut."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "No test batch has been submitted yet."
+msgstr "Zatím nebyla odeslána žádná testovací dávka."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Submitted"
+msgstr "Odesláno"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Status"
+msgstr "Stav"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Results"
+msgstr "Výsledky"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Test.Index"
+msgid "Connection"
+msgstr "Připojení"
+
+# Batches controller
+msgctxt "PV.OrchardCore.AI.Core.Controllers.BatchesController"
+msgid "Cancellation has been requested. Results of already finished requests will still be delivered."
+msgstr "Zrušení bylo odesláno. Výsledky už hotových požadavků se ještě doručí."
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.BatchesController"
+msgid "The batch could not be cancelled: {0}"
+msgstr "Dávku se nepodařilo zrušit: {0}"
+
+# Views/Batches/Index
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "AI batches"
+msgstr "AI dávky"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "Batches submitted by modules through the Batch API. Their status is checked every 5 minutes and finished results are passed to the module that submitted them. Finished batches are kept here for 30 days."
+msgstr "Dávky, které moduly odeslaly přes Batch API. Stav se kontroluje každých 5 minut a hotové výsledky se předají modulu, který dávku odeslal. Dokončené dávky zůstávají v přehledu 30 dní."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "No batch has been submitted yet."
+msgstr "Zatím nebyla odeslána žádná dávka."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "Submitted"
+msgstr "Odesláno"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "checked {0}"
+msgstr "zkontrolováno {0}"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "Model"
+msgstr "Model"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "Chat"
+msgstr "Chat"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "Embeddings"
+msgstr "Embeddingy"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "Module"
+msgstr "Modul"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "Requests"
+msgstr "Požadavky"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "Status"
+msgstr "Stav"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "Actions"
+msgstr "Akce"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "In progress"
+msgstr "Zpracovává se"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "Cancelling"
+msgstr "Ruší se"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "Waiting for the module"
+msgstr "Čeká na modul"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "Processed"
+msgstr "Zpracováno"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "Failed"
+msgstr "Selhalo"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "Cancelled"
+msgstr "Zrušeno"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Batches.Index"
+msgid "Cancel the batch? Requests that have not been processed yet will be dropped."
+msgstr "Zrušit dávku? Požadavky, které ještě nebyly zpracované, se zahodí."
+
+# Controller
+msgctxt "PV.OrchardCore.AI.Core.Controllers.AdminController"
+msgid "OpenAI-compatible API"
+msgstr "OpenAI-kompatibilní API (OpenAI, LiteLLM, Ollama, LM Studio, vLLM…)"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.AdminController"
+msgid "Anthropic (Claude)"
+msgstr "Anthropic (Claude)"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.AdminController"
+msgid "Google (Gemini)"
+msgstr "Google (Gemini)"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.AdminController"
+msgid "This provider requires an API key."
+msgstr "Tento poskytovatel vyžaduje API klíč."
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.AdminController"
+msgid "A connection with this name already exists."
+msgstr "Připojení s tímto názvem už existuje."
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.AdminController"
+msgid "Enter a valid header name (letters, digits and '-')."
+msgstr "Zadejte platný název hlavičky (písmena, číslice a „-“)."
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.AdminController"
+msgid "Enter an absolute http(s) URL."
+msgstr "Zadejte úplnou adresu URL začínající http:// nebo https://."
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.AdminController"
+msgid "Enter the key or token."
+msgstr "Zadejte klíč nebo token."
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.AdminController"
+msgid "Select a provider."
+msgstr "Vyberte poskytovatele."
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.AdminController"
+msgid "The connection has been created. Now enable the models that modules may use."
+msgstr "Připojení bylo vytvořeno. Teď povolte modely, které mohou moduly používat."
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.AdminController"
+msgid "The connection has been deleted."
+msgstr "Připojení bylo smazáno."
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.AdminController"
+msgid "The connection has been saved."
+msgstr "Připojení bylo uloženo."
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.AdminController"
+msgid "The connection has no usable credentials. Enter the key again in the connection settings."
+msgstr "Připojení nemá použitelné přihlašovací údaje. Zadejte klíč znovu v nastavení připojení."
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.AdminController"
+msgid "The display name is required."
+msgstr "Zobrazovaný název je povinný."
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.AdminController"
+msgid "The models could not be loaded from the endpoint: {0}"
+msgstr "Modely se z endpointu nepodařilo načíst: {0}"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.AdminController"
+msgid "The models have been saved."
+msgstr "Modely byly uloženy."
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.AdminController"
+msgid "The provider '{0}' is not available."
+msgstr "Poskytovatel „{0}“ není k dispozici."
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.AdminController"
+msgid "The technical name may contain only lowercase letters, digits, '-' and '_' (max. 50 characters)."
+msgstr "Technický název smí obsahovat jen malá písmena, číslice, „-“ a „_“ (max. 50 znaků)."
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.AdminController"
+msgid "The timeout must be between {0} and {1} seconds."
+msgstr "Časový limit musí být mezi {0} a {1} sekundami."
+
+# Model picker (tag helper)
+msgctxt "PV.OrchardCore.AI.Core.TagHelpers.AIModelPickerTagHelper"
+msgid "(no AI model)"
+msgstr "(bez AI modelu)"
+
+msgctxt "PV.OrchardCore.AI.Core.TagHelpers.AIModelPickerTagHelper"
+msgid "No suitable AI model is enabled. Enable one in Settings → Artificial Intelligence → Connections."
+msgstr "Není povolen žádný vhodný AI model. Povolte ho v Nastavení → Umělá inteligence → Připojení."
+
+msgctxt "PV.OrchardCore.AI.Core.TagHelpers.AIModelPickerTagHelper"
+msgid "The selected AI model is no longer enabled. Select another one."
+msgstr "Vybraný AI model už není povolený. Vyberte jiný."
+
+msgctxt "PV.OrchardCore.AI.Core.TagHelpers.AIModelPickerTagHelper"
+msgid "Unavailable model ({0})"
+msgstr "Nedostupný model ({0})"
+
+# Views/Admin/Index
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Index"
+msgid "AI connections"
+msgstr "Připojení k AI"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Index"
+msgid "Connections to AI providers and the catalog of models that other modules may use. Modules offer only the models enabled here."
+msgstr "Připojení k poskytovatelům AI a katalog modelů, které mohou používat ostatní moduly. Moduly nabízejí jen modely povolené zde."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Index"
+msgid "Add connection"
+msgstr "Přidat připojení"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Index"
+msgid "No connection has been configured yet."
+msgstr "Zatím není nastavené žádné připojení."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Index"
+msgid "Name"
+msgstr "Název"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Index"
+msgid "Provider"
+msgstr "Poskytovatel"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Index"
+msgid "Endpoint"
+msgstr "Endpoint"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Index"
+msgid "Models"
+msgstr "Modely"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Index"
+msgid "Actions"
+msgstr "Akce"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Index"
+msgid "Disabled"
+msgstr "Vypnuto"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Index"
+msgid "Missing key"
+msgstr "Chybí klíč"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Index"
+msgid "The key cannot be decrypted. Enter it again."
+msgstr "Klíč nelze dešifrovat. Zadejte ho znovu."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Index"
+msgid "{0} of {1} enabled"
+msgstr "povoleno {0} z {1}"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Index"
+msgid "Edit"
+msgstr "Upravit"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Index"
+msgid "Delete"
+msgstr "Smazat"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Index"
+msgid "Delete the connection? Modules that use its models will lose access to AI."
+msgstr "Smazat připojení? Moduly, které používají jeho modely, přijdou o přístup k AI."
+
+# Views/Admin/Edit
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "New AI connection"
+msgstr "Nové připojení k AI"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "Edit AI connection"
+msgstr "Úprava připojení k AI"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "Technical name"
+msgstr "Technický název"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "Lowercase letters, digits, '-' and '_'. Cannot be changed later."
+msgstr "Malá písmena, číslice, „-“ a „_“. Později ho nelze změnit."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "Display name"
+msgstr "Zobrazovaný název"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "Provider"
+msgstr "Poskytovatel"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "Endpoint URL"
+msgstr "URL endpointu"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "Base URL of the API. Examples: OpenAI https://api.openai.com/v1, LiteLLM http://localhost:4000, Ollama http://localhost:11434/v1, LM Studio http://localhost:1234/v1."
+msgstr "Základní adresa API. Příklady: OpenAI https://api.openai.com/v1, LiteLLM http://localhost:4000, Ollama http://localhost:11434/v1, LM Studio http://localhost:1234/v1."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "For the native Anthropic and Google providers leave it empty to use the official API."
+msgstr "U nativních poskytovatelů Anthropic a Google nechte prázdné, použije se oficiální API."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "Authentication"
+msgstr "Přihlášení"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "The native Anthropic and Google providers always use the key as their API key."
+msgstr "Nativní poskytovatelé Anthropic a Google použijí klíč vždy jako svůj API klíč."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "None (local server)"
+msgstr "Žádné (lokální server)"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "API key / token (Authorization: Bearer)"
+msgstr "API klíč / token (Authorization: Bearer)"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "Value in a custom header"
+msgstr "Hodnota ve vlastní hlavičce"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "Header name"
+msgstr "Název hlavičky"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "Only for authentication with a custom header."
+msgstr "Jen pro přihlášení vlastní hlavičkou."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "Key / token"
+msgstr "Klíč / token"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "A key is stored (encrypted). Leave the field empty to keep it."
+msgstr "Klíč je uložený (šifrovaně). Pro jeho zachování nechte pole prázdné."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "Remove the stored key"
+msgstr "Odebrat uložený klíč"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "Timeout (seconds)"
+msgstr "Časový limit (sekundy)"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "Local models on CPU may need several minutes for a long answer."
+msgstr "Lokální modely běžící na CPU mohou na dlouhou odpověď potřebovat i několik minut."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "Connection enabled"
+msgstr "Připojení zapnuto"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "Models of a disabled connection are not offered to modules and cannot be called."
+msgstr "Modely vypnutého připojení se modulům nenabízejí a nelze je volat."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "The server connects to the URL entered here and sends it the data that modules pass to the model (e.g. log entries, chat messages). Use only endpoints you trust."
+msgstr "Server se připojuje na zadanou adresu a posílá na ni data, která moduly předávají modelu (např. záznamy logu, zprávy z chatu). Používejte jen endpointy, kterým důvěřujete."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "Save"
+msgstr "Uložit"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Edit"
+msgid "Cancel"
+msgstr "Zrušit"
+
+# Views/Admin/Models
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Models – {0}"
+msgstr "Modely – {0}"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Connection test failed."
+msgstr "Test připojení selhal."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Already configured models are shown below. A model can also be added manually."
+msgstr "Níže jsou již nastavené modely. Model lze přidat i ručně."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Connection works. The endpoint offers {0} models."
+msgstr "Připojení funguje. Endpoint nabízí modelů: {0}."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Enable the models that modules may use and confirm their type and capabilities. Modules offer only enabled models that match their requirements."
+msgstr "Povolte modely, které mohou moduly používat, a potvrďte jejich typ a schopnosti. Moduly nabízejí jen povolené modely, které splňují jejich požadavky."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Enabled"
+msgstr "Povolen"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Model"
+msgstr "Model"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Display name"
+msgstr "Zobrazovaný název"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Type"
+msgstr "Typ"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Capabilities"
+msgstr "Schopnosti"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Context (tokens)"
+msgstr "Kontext (tokeny)"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Remove"
+msgstr "Odebrat"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "New"
+msgstr "Nový"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Not offered"
+msgstr "Nenabízen"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "The endpoint no longer offers this model."
+msgstr "Endpoint tento model už nenabízí."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Chat"
+msgstr "Chat"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Embeddings"
+msgstr "Embeddingy"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Image generation"
+msgstr "Generování obrázků"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Tools"
+msgstr "Nástroje"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Images"
+msgstr "Obrázky"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "JSON"
+msgstr "JSON"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Batches"
+msgstr "Dávky"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Asynchronous Batch API (usually half the price, results within 24 hours). For chat and embedding models, if the provider supports it."
+msgstr "Asynchronní Batch API (obvykle za poloviční cenu, výsledky do 24 hodin). Pro chatové i embeddingové modely, pokud to poskytovatel podporuje."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Remove from the catalog. Modules that use the model will lose access to it."
+msgstr "Odebrat z katalogu. Moduly, které model používají, k němu ztratí přístup."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Add a model manually"
+msgstr "Přidat model ručně"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Model ID at the provider, e.g. gpt-4.1-mini"
+msgstr "ID modelu u poskytovatele, např. gpt-4.1-mini"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "For endpoints that do not list their models (e.g. some proxies)."
+msgstr "Pro endpointy, které své modely nevypisují (např. některé proxy)."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Disabling a model keeps its settings, so modules get it back when it is enabled again. Removing it from the catalog breaks the selection in modules that use it."
+msgstr "Zakázaný model si zachová nastavení a po opětovném povolení ho moduly znovu dostanou. Odebrání z katalogu zruší výběr v modulech, které ho používají."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Save"
+msgstr "Uložit"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
+msgid "Back to connections"
+msgstr "Zpět na připojení"

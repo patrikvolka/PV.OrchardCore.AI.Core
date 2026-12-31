@@ -1,0 +1,93 @@
+@model EditConnectionViewModel
+
+<zone Name="Title"><h1>@(Model.IsNew ? T["New AI connection"] : T["Edit AI connection"])</h1></zone>
+
+<form asp-action="@(Model.IsNew ? "Create" : "Edit")" asp-route-name="@(Model.IsNew ? null : Model.Name)" method="post" autocomplete="off">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">@T["Technical name"]</label>
+        @if (Model.IsNew)
+        {
+            <input asp-for="Name" class="form-control" maxlength="50" />
+            <span class="hint">@T["Lowercase letters, digits, '-' and '_'. Cannot be changed later."]</span>
+        }
+        else
+        {
+            <input class="form-control" value="@Model.Name" readonly />
+        }
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DisplayName" class="form-label">@T["Display name"]</label>
+        <input asp-for="DisplayName" class="form-control" />
+        <span asp-validation-for="DisplayName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ProviderName" class="form-label">@T["Provider"]</label>
+        <select asp-for="ProviderName" asp-items="Model.Providers" class="form-select"></select>
+        <span asp-validation-for="ProviderName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Endpoint" class="form-label">@T["Endpoint URL"]</label>
+        <input asp-for="Endpoint" class="form-control" placeholder="http://localhost:4000" />
+        <span class="hint">@T["Base URL of the API. Examples: OpenAI https://api.openai.com/v1, LiteLLM http://localhost:4000, Ollama http://localhost:11434/v1, LM Studio http://localhost:1234/v1."]</span>
+        <span class="hint d-block">@T["For the native Anthropic and Google providers leave it empty to use the official API."]</span>
+        <span asp-validation-for="Endpoint" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CredentialType" class="form-label">@T["Authentication"]</label>
+        <select asp-for="CredentialType" class="form-select">
+            <option value="@AICredentialType.None">@T["None (local server)"]</option>
+            <option value="@AICredentialType.BearerToken">@T["API key / token (Authorization: Bearer)"]</option>
+            <option value="@AICredentialType.CustomHeader">@T["Value in a custom header"]</option>
+        </select>
+        <span class="hint">@T["The native Anthropic and Google providers always use the key as their API key."]</span>
+        <span asp-validation-for="CredentialType" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="HeaderName" class="form-label">@T["Header name"]</label>
+        <input asp-for="HeaderName" class="form-control" placeholder="api-key" />
+        <span class="hint">@T["Only for authentication with a custom header."]</span>
+        <span asp-validation-for="HeaderName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Secret" class="form-label">@T["Key / token"]</label>
+        <input asp-for="Secret" type="password" class="form-control" autocomplete="new-password" />
+        @if (Model.HasSecret)
+        {
+            <span class="hint">@T["A key is stored (encrypted). Leave the field empty to keep it."]</span>
+            <div class="form-check mt-1">
+                <input asp-for="ClearSecret" class="form-check-input" />
+                <label asp-for="ClearSecret" class="form-check-label">@T["Remove the stored key"]</label>
+            </div>
+        }
+        <span asp-validation-for="Secret" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TimeoutSeconds" class="form-label">@T["Timeout (seconds)"]</label>
+        <input asp-for="TimeoutSeconds" type="number" min="5" max="600" class="form-control" />
+        <span class="hint">@T["Local models on CPU may need several minutes for a long answer."]</span>
+        <span asp-validation-for="TimeoutSeconds" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3 form-check">
+        <input asp-for="Enabled" class="form-check-input" />
+        <label asp-for="Enabled" class="form-check-label">@T["Connection enabled"]</label>
+        <div class="hint">@T["Models of a disabled connection are not offered to modules and cannot be called."]</div>
+    </div>
+
+    <div class="alert alert-warning small">
+        @T["The server connects to the URL entered here and sends it the data that modules pass to the model (e.g. log entries, chat messages). Use only endpoints you trust."]
+    </div>
+
+    <button type="submit" class="btn btn-primary">@T["Save"]</button>
+    <a asp-action="Index" class="btn btn-secondary">@T["Cancel"]</a>
+</form>

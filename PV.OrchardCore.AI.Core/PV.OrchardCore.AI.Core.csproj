@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+		<AssemblyName>PV.OrchardCore.AI.Core</AssemblyName>
+		<Product>PV.OrchardCore.AI.Core</Product>
+		<Version>3.0.1</Version>
+		<AssemblyVersion>3.0.1.0</AssemblyVersion>
+		<FileVersion>3.0.1.0</FileVersion>
+		<InformationalVersion>3.0.1</InformationalVersion>
+		<!-- IImageGenerator je v Microsoft.Extensions.AI experimentální (MEAI001). -->
+		<NoWarn>$(NoWarn);MEAI001</NoWarn>
+
+		<Company>Patrik Volka</Company>
+		<Authors>Patrik Volka</Authors>
+		<Copyright>Copyright © 2023 - 2026 Patrik Volka</Copyright>
+		<Description>OrchardCore modul pro správu připojení k AI poskytovatelům a katalog povolených modelů pro ostatní moduly.</Description>
+
+		<!-- Metadata pro GitHub / NuGet -->
+		<!-- Předpona PV. je na nuget.org rezervovaná, ID balíčku se proto liší od názvu modulu -->
+		<PackageId>PatrikVolka.OrchardCore.AI.Core</PackageId>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageTags>orchardcore;orchard-core;cms;ai;llm;openai;anthropic;gemini;ollama;module</PackageTags>
+		<!-- Anglický popis pro nuget.org (jinak by se použil Description) -->
+		<PackageDescription>Shared AI access for Orchard Core modules. Administrators manage connections to OpenAI-compatible APIs (including local LLMs), Anthropic and Google and choose the enabled models; modules call them through Microsoft.Extensions.AI, including batch processing.</PackageDescription>
+		<PackageReadmeFile>PACKAGE.md</PackageReadmeFile>
+		<PackageProjectUrl>https://github.com/patrikvolka/PV.OrchardCore.AI.Core</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/patrikvolka/PV.OrchardCore.AI.Core</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Anthropic" Version="13.14.0" />
+		<PackageReference Include="Google.GenAI" Version="2.2.0" />
+		<PackageReference Include="OrchardCore.Module.Targets" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.Admin.Abstractions" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.DisplayManagement" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.Navigation.Core" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.Settings" Version="3.0.1" />
+		<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="11.0.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Dokumentace a soubory balíčku nepatří mezi vložené assety modulu. -->
+		<EmbeddedResource Remove="*.md;build\**" />
+		<!-- README zobrazené na nuget.org -->
+		<None Include="..\PACKAGE.md" Pack="true" PackagePath="\" Link="PACKAGE.md" />
+		<!-- NuGet načítá jen build/<PackageId>.props; ten importuje soubor, kterým se modul registruje v hostitelské aplikaci -->
+		<None Remove="build\**" />
+		<None Include="build\$(PackageId).props" Pack="true" PackagePath="build\" />
+	</ItemGroup>
+
+</Project>

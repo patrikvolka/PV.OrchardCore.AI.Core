@@ -1,0 +1,117 @@
+@model TestViewModel
+@addTagHelper *, PV.OrchardCore.AI.Core
+
+<zone Name="Title"><h1>@T["AI test"]</h1></zone>
+
+<p class="text-muted">@T["Checks that the connections and enabled models work. Only models enabled in the catalog are offered."]</p>
+
+@if (Model.Output is not null || Model.OutputError is not null)
+{
+    <div class="alert @(Model.OutputError is null ? "alert-success" : "alert-danger")">
+        <div class="small text-muted mb-1">@T["Duration: {0} ms", Model.ElapsedMilliseconds ?? 0]</div>
+        <div style="white-space: pre-wrap">@(Model.OutputError ?? Model.Output)</div>
+    </div>
+}
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <form asp-action="Chat" method="post" class="card h-100">
+            <div class="card-header">@T["Chat"]</div>
+            <div class="card-body">
+                <label class="form-label">@T["Model"]</label>
+                <ai-model-picker asp-for="ChatModelId" model-type="Chat" allow-empty="false" />
+                <label asp-for="Prompt" class="form-label mt-2">@T["Prompt"]</label>
+                <textarea asp-for="Prompt" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="card-footer"><button type="submit" class="btn btn-primary">@T["Send"]</button></div>
+        </form>
+    </div>
+
+    <div class="col-lg-6">
+        <form asp-action="Embedding" method="post" class="card h-100">
+            <div class="card-header">@T["Embedding"]</div>
+            <div class="card-body">
+                <label class="form-label">@T["Model"]</label>
+                <ai-model-picker asp-for="EmbeddingModelId" model-type="Embedding" allow-empty="false" />
+                <label asp-for="EmbeddingText" class="form-label mt-2">@T["Text"]</label>
+                <textarea asp-for="EmbeddingText" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="card-footer"><button type="submit" class="btn btn-primary">@T["Generate"]</button></div>
+        </form>
+    </div>
+
+    <div class="col-lg-6">
+        <form asp-action="ChatBatch" method="post" class="card h-100">
+            <div class="card-header">@T["Chat batch (2 requests)"]</div>
+            <div class="card-body">
+                <label class="form-label">@T["Model with batch support"]</label>
+                <ai-model-picker asp-for="BatchChatModelId" model-type="Chat" capabilities="Batch" allow-empty="false" />
+            </div>
+            <div class="card-footer"><button type="submit" class="btn btn-primary">@T["Submit batch"]</button></div>
+        </form>
+    </div>
+
+    <div class="col-lg-6">
+        <form asp-action="EmbeddingBatch" method="post" class="card h-100">
+            <div class="card-header">@T["Embedding batch (2 documents)"]</div>
+            <div class="card-body">
+                <label class="form-label">@T["Model with batch support"]</label>
+                <ai-model-picker asp-for="BatchEmbeddingModelId" model-type="Embedding" capabilities="Batch" allow-empty="false" />
+            </div>
+            <div class="card-footer"><button type="submit" class="btn btn-primary">@T["Submit batch"]</button></div>
+        </form>
+    </div>
+</div>
+
+<h2 class="h4 mt-4">@T["Test batches"]</h2>
+
+<form asp-action="ProcessNow" method="post" class="mb-3">
+    <button type="submit" class="btn btn-secondary btn-sm">@T["Check batches now"]</button>
+    <span class="hint ms-2">@T["Otherwise they are checked automatically every 5 minutes."]</span>
+</form>
+
+@if (Model.RecentBatches.Count == 0)
+{
+    <div class="alert alert-info">@T["No test batch has been submitted yet."]</div>
+}
+else
+{
+    <table class="table table-sm align-middle">
+        <thead>
+            <tr>
+                <th>@T["Submitted"]</th>
+                <th>@T["Connection"]</th>
+                <th>@T["Model"]</th>
+                <th>@T["Status"]</th>
+                <th>@T["Results"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var job in Model.RecentBatches)
+            {
+                var result = Model.Results.FirstOrDefault(r => r.JobId == job.Id);
+                <tr>
+                    <td class="text-nowrap">@job.CreatedUtc.ToLocalTime().ToString("g")</td>
+                    <td><code>@job.ConnectionName</code></td>
+                    <td><code>@job.ModelName</code> <span class="badge bg-light text-dark border">@job.Type</span></td>
+                    <td>
+                        @job.Status
+                        @if (!string.IsNullOrEmpty(job.Error))
+                        {
+                            <div class="small text-danger">@job.Error</div>
+                        }
+                    </td>
+                    <td class="small">
+                        @if (result is not null)
+                        {
+                            foreach (var line in result.Lines)
+                            {
+                                <div>@line</div>
+                            }
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

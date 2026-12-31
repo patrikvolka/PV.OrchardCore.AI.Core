@@ -1,0 +1,120 @@
+@model ModelsViewModel
+
+<zone Name="Title"><h1>@T["Models – {0}", Model.ConnectionDisplayName]</h1></zone>
+
+@if (Model.DiscoveryError is not null)
+{
+    <div class="alert alert-warning">
+        <strong>@T["Connection test failed."]</strong> @Model.DiscoveryError
+        <div class="small mt-1">@T["Already configured models are shown below. A model can also be added manually."]</div>
+    </div>
+}
+else
+{
+    <div class="alert alert-success">@T["Connection works. The endpoint offers {0} models.", Model.DiscoveredCount]</div>
+}
+
+<p class="text-muted">@T["Enable the models that modules may use and confirm their type and capabilities. Modules offer only enabled models that match their requirements."]</p>
+
+<form asp-action="Models" asp-route-name="@Model.ConnectionName" method="post">
+    <div class="table-responsive">
+        <table class="table table-sm align-middle">
+            <thead>
+                <tr>
+                    <th>@T["Enabled"]</th>
+                    <th>@T["Model"]</th>
+                    <th>@T["Display name"]</th>
+                    <th>@T["Type"]</th>
+                    <th>@T["Capabilities"]</th>
+                    <th>@T["Context (tokens)"]</th>
+                    <th>@T["Remove"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (var i = 0; i < Model.Rows.Count; i++)
+                {
+                    var row = Model.Rows[i];
+                    var configured = !string.IsNullOrEmpty(row.Id);
+                    <tr class="@(configured ? null : "table-light")">
+                        <td>
+                            <input type="hidden" asp-for="Rows[i].Id" />
+                            <input type="hidden" asp-for="Rows[i].ModelName" />
+                            <input asp-for="Rows[i].Enabled" class="form-check-input" />
+                        </td>
+                        <td>
+                            <code>@row.ModelName</code>
+                            @if (!configured)
+                            {
+                                <span class="badge bg-info text-dark">@T["New"]</span>
+                            }
+                            else if (Model.DiscoveryError is null && !row.Discovered)
+                            {
+                                <span class="badge bg-warning text-dark" title="@T["The endpoint no longer offers this model."]">@T["Not offered"]</span>
+                            }
+                        </td>
+                        <td><input asp-for="Rows[i].DisplayName" class="form-control form-control-sm" placeholder="@row.ModelName" /></td>
+                        <td>
+                            <select asp-for="Rows[i].Type" class="form-select form-select-sm">
+                                <option value="@AIModelType.Chat">@T["Chat"]</option>
+                                @if (Model.SupportsEmbeddings)
+                                {
+                                    <option value="@AIModelType.Embedding">@T["Embeddings"]</option>
+                                }
+                                @if (Model.SupportsImages)
+                                {
+                                    <option value="@AIModelType.Image">@T["Image generation"]</option>
+                                }
+                            </select>
+                        </td>
+                        <td class="text-nowrap small">
+                            <label class="me-2"><input asp-for="Rows[i].SupportsTools" class="form-check-input" /> @T["Tools"]</label>
+                            <label class="me-2"><input asp-for="Rows[i].SupportsVision" class="form-check-input" /> @T["Images"]</label>
+                            <label class="me-2"><input asp-for="Rows[i].SupportsJson" class="form-check-input" /> @T["JSON"]</label>
+                            @if (Model.SupportsBatch)
+                            {
+                                <label title="@T["Asynchronous Batch API (usually half the price, results within 24 hours). For chat and embedding models, if the provider supports it."]"><input asp-for="Rows[i].SupportsBatch" class="form-check-input" /> @T["Batches"]</label>
+                            }
+                        </td>
+                        <td><input asp-for="Rows[i].ContextWindow" type="number" min="0" class="form-control form-control-sm" style="max-width: 9rem" /></td>
+                        <td>
+                            @if (configured)
+                            {
+                                <input asp-for="Rows[i].Remove" class="form-check-input" title="@T["Remove from the catalog. Modules that use the model will lose access to it."]" />
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <fieldset class="border rounded p-3 mb-3">
+        <legend class="fs-6 w-auto px-2">@T["Add a model manually"]</legend>
+        <div class="row g-2">
+            <div class="col-md-6">
+                <input asp-for="NewModelName" class="form-control" placeholder="@T["Model ID at the provider, e.g. gpt-4.1-mini"]" />
+            </div>
+            <div class="col-md-3">
+                <select asp-for="NewModelType" class="form-select">
+                    <option value="@AIModelType.Chat">@T["Chat"]</option>
+                    @if (Model.SupportsEmbeddings)
+                    {
+                        <option value="@AIModelType.Embedding">@T["Embeddings"]</option>
+                    }
+                    @if (Model.SupportsImages)
+                    {
+                        <option value="@AIModelType.Image">@T["Image generation"]</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="hint mt-1">@T["For endpoints that do not list their models (e.g. some proxies)."]</div>
+    </fieldset>
+
+    <div class="alert alert-info small">
+        @T["Disabling a model keeps its settings, so modules get it back when it is enabled again. Removing it from the catalog breaks the selection in modules that use it."]
+    </div>
+
+    <button type="submit" class="btn btn-primary">@T["Save"]</button>
+    <a asp-action="Index" class="btn btn-secondary">@T["Back to connections"]</a>
+</form>

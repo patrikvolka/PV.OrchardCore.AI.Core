@@ -1,0 +1,99 @@
+@model BatchesIndexViewModel
+
+<zone Name="Title"><h1>@T["AI batches"]</h1></zone>
+
+<p class="text-muted">@T["Batches submitted by modules through the Batch API. Their status is checked every 5 minutes and finished results are passed to the module that submitted them. Finished batches are kept here for 30 days."]</p>
+
+@if (Model.Jobs.Count == 0)
+{
+    <div class="alert alert-info">@T["No batch has been submitted yet."]</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>@T["Submitted"]</th>
+                    <th>@T["Model"]</th>
+                    <th>@T["Module"]</th>
+                    <th>@T["Requests"]</th>
+                    <th>@T["Status"]</th>
+                    <th class="text-end">@T["Actions"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.Jobs)
+                {
+                    var job = row.Job;
+                    <tr>
+                        <td class="text-nowrap">
+                            @job.CreatedUtc.ToLocalTime().ToString("g")
+                            @if (job.LastCheckedUtc is { } checkedUtc)
+                            {
+                                <div class="small text-muted">@T["checked {0}", checkedUtc.ToLocalTime().ToString("g")]</div>
+                            }
+                        </td>
+                        <td>
+                            <code>@job.ModelName</code>
+                            <span class="badge bg-light text-dark border">@(job.Type == AIModelType.Embedding ? T["Embeddings"] : T["Chat"])</span>
+                            <div class="small text-muted">@row.ConnectionDisplayName</div>
+                        </td>
+                        <td>
+                            <code>@job.HandlerName</code>
+                            @if (!string.IsNullOrEmpty(job.Reference))
+                            {
+                                <div class="small text-muted">@job.Reference</div>
+                            }
+                        </td>
+                        <td class="text-nowrap">
+                            @job.RequestCount
+                            @if (job.SucceededCount is not null || job.FailedCount is not null)
+                            {
+                                <div class="small">
+                                    <span class="text-success">✓ @(job.SucceededCount ?? 0)</span>
+                                    <span class="text-danger ms-1">✗ @(job.FailedCount ?? 0)</span>
+                                </div>
+                            }
+                        </td>
+                        <td>
+                            @switch (job.Status)
+                            {
+                                case AIBatchJobStatus.InProgress:
+                                    <span class="badge bg-info text-dark">@(job.CancelRequested ? T["Cancelling"] : T["In progress"])</span>
+                                    break;
+                                case AIBatchJobStatus.ResultsReady:
+                                    <span class="badge bg-warning text-dark">@T["Waiting for the module"]</span>
+                                    break;
+                                case AIBatchJobStatus.Processed:
+                                    <span class="badge bg-success">@T["Processed"]</span>
+                                    break;
+                                case AIBatchJobStatus.Failed:
+                                    <span class="badge bg-danger">@T["Failed"]</span>
+                                    break;
+                                case AIBatchJobStatus.Cancelled:
+                                    <span class="badge bg-secondary">@T["Cancelled"]</span>
+                                    break;
+                            }
+                            @if (!string.IsNullOrEmpty(job.Error))
+                            {
+                                <div class="small text-danger mt-1">@job.Error</div>
+                            }
+                        </td>
+                        <td class="text-end">
+                            @if (job.Status == AIBatchJobStatus.InProgress && !job.CancelRequested)
+                            {
+                                <form asp-action="Cancel" asp-route-id="@job.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                            onclick='return confirm(@Json.Serialize(T["Cancel the batch? Requests that have not been processed yet will be dropped."].Value))'>
+                                        @T["Cancel"]
+                                    </button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

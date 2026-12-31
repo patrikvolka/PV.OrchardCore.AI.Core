@@ -1,0 +1,33 @@
+# Výstupy sestavení
+bin/
+obj/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+
+# Vygenerované výpisy (Export_for_AI.ps1)
+/AI_Context/
+
+# Data aplikace a tajné údaje
+App_Data/
+*.db
+*.log
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+.claude/settings.local.json
+
+# Interní poznámky (jen lokálně, nezveřejňují se)
+/CLAUDE.md
+CodeReview.md
+Roadmap.md
+
+# OS
+Thumbs.db
+.DS_Store

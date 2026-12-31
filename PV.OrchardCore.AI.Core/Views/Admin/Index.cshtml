@@ -1,0 +1,60 @@
+@model ConnectionsIndexViewModel
+
+<zone Name="Title"><h1>@T["AI connections"]</h1></zone>
+
+<p class="text-muted">@T["Connections to AI providers and the catalog of models that other modules may use. Modules offer only the models enabled here."]</p>
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary">@T["Add connection"]</a>
+</div>
+
+@if (Model.Connections.Count == 0)
+{
+    <div class="alert alert-info">@T["No connection has been configured yet."]</div>
+}
+else
+{
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>@T["Name"]</th>
+                <th>@T["Provider"]</th>
+                <th>@T["Endpoint"]</th>
+                <th>@T["Models"]</th>
+                <th class="text-end">@T["Actions"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var connection in Model.Connections)
+            {
+                <tr class="@(connection.Enabled ? null : "text-muted")">
+                    <td>
+                        <strong>@connection.DisplayName</strong>
+                        <div class="small text-muted"><code>@connection.Name</code></div>
+                        @if (!connection.Enabled)
+                        {
+                            <span class="badge bg-secondary">@T["Disabled"]</span>
+                        }
+                        @if (connection.MissingSecret)
+                        {
+                            <span class="badge bg-danger" title="@T["The key cannot be decrypted. Enter it again."]">@T["Missing key"]</span>
+                        }
+                    </td>
+                    <td>@connection.ProviderDisplayName</td>
+                    <td><code>@connection.Endpoint</code></td>
+                    <td>@T["{0} of {1} enabled", connection.EnabledModels, connection.TotalModels]</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Models" asp-route-name="@connection.Name" class="btn btn-sm btn-primary">@T["Models"]</a>
+                        <a asp-action="Edit" asp-route-name="@connection.Name" class="btn btn-sm btn-secondary">@T["Edit"]</a>
+                        <form asp-action="Delete" asp-route-name="@connection.Name" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger"
+                                    onclick='return confirm(@Json.Serialize(T["Delete the connection? Modules that use its models will lose access to AI."].Value))'>
+                                @T["Delete"]
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
