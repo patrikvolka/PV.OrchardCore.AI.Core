@@ -628,8 +628,8 @@ msgid "Last {0} days"
 msgstr "Posledních {0} dní"
 
 msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
-msgid "No AI usage has been recorded in this period."
-msgstr "V tomto období není zaznamenaná žádná spotřeba AI."
+msgid "No AI usage matches the selected period and filters."
+msgstr "Zvolenému období a filtrům neodpovídá žádná spotřeba AI."
 
 msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
 msgid "Total tokens"
@@ -698,3 +698,155 @@ msgstr "Měsíc"
 msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
 msgid "Day"
 msgstr "Den"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Custom period"
+msgstr "Vlastní období"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "From"
+msgstr "Od"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "To"
+msgstr "Do"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Module"
+msgstr "Modul"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Model"
+msgstr "Model"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Connection"
+msgstr "Připojení"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Type"
+msgstr "Typ"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Processing"
+msgstr "Zpracování"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "All"
+msgstr "Vše"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Real-time"
+msgstr "Okamžité"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Split chart by"
+msgstr "Rozdělit graf podle"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Input / output"
+msgstr "Vstup / výstup"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Show"
+msgstr "Zobrazit"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Reset"
+msgstr "Zrušit filtr"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Export CSV"
+msgstr "Exportovat CSV"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Modules compared"
+msgstr "Srovnání modulů"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Models compared"
+msgstr "Srovnání modelů"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Tokens by month"
+msgstr "Tokeny po měsících"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Tokens by day"
+msgstr "Tokeny po dnech"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Column chart of tokens over time. Use the arrow keys to read the values; the totals are also in the table below."
+msgstr "Sloupcový graf tokenů v čase. Hodnoty projdete šipkami, součty jsou i v tabulce níže."
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.UsageController"
+msgid "Other"
+msgstr "Ostatní"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.UsageController"
+msgid "Day"
+msgstr "Den"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.UsageController"
+msgid "Module"
+msgstr "Modul"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.UsageController"
+msgid "Module ID"
+msgstr "ID modulu"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.UsageController"
+msgid "Connection"
+msgstr "Připojení"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.UsageController"
+msgid "Model"
+msgstr "Model"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.UsageController"
+msgid "Type"
+msgstr "Typ"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.UsageController"
+msgid "Processing"
+msgstr "Zpracování"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.UsageController"
+msgid "Requests"
+msgstr "Požadavky"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.UsageController"
+msgid "Requests without data"
+msgstr "Požadavky bez údaje"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.UsageController"
+msgid "Input tokens"
+msgstr "Vstupní tokeny"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.UsageController"
+msgid "Output tokens"
+msgstr "Výstupní tokeny"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.UsageController"
+msgid "Total tokens"
+msgstr "Tokeny celkem"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.UsageController"
+msgid "Embeddings"
+msgstr "Embeddingy"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.UsageController"
+msgid "Images"
+msgstr "Obrázky"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.UsageController"
+msgid "Chat"
+msgstr "Chat"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.UsageController"
+msgid "Batch"
+msgstr "Dávka"
+
+msgctxt "PV.OrchardCore.AI.Core.Controllers.UsageController"
+msgid "Real-time"
+msgstr "Okamžité"

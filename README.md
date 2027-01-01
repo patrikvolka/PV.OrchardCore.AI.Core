@@ -20,7 +20,7 @@ The administrator guide is in [GUIDE.md](GUIDE.md).
 - **Model types:** chat, embeddings, image generation
 - **Catalog of enabled models** with their capabilities (tools, image input, JSON output, batches)
 - **Batch processing** through the providers' Batch APIs, with results delivered to the module in the background
-- **Usage statistics:** tokens by module, model and day
+- **Usage statistics:** tokens by module, model and day, with filters, charts and CSV export
 - **Encrypted keys**, separate for each tenant
 - **`<ai-model-picker>`** tag helper for module settings
 - **Test page** in the admin for chat, embeddings and batches
@@ -193,6 +193,8 @@ Clients from `IAIClientFactory` and batches are measured automatically, so modul
 - **Tokens:** numbers reported by the provider. Input includes cached tokens, output includes reasoning. Calls without this data are counted separately. Failed calls are not counted.
 - **Storage:** daily totals in the table `PV_AIUsageDaily`, by day in the time zone of the site. They are written in a deferred task after the request ends and are never deleted. To read them from code, use `IAIUsageStore`.
 - **Limits:** a client must be used within the Orchard Core scope in which it was created, otherwise its usage is lost. An interrupted streamed answer has no token data. Batches are counted on the day their results are processed, including the part the handler has read.
+- **Page:** filters are in the URL, so a view can be bookmarked. Charts are drawn by the module's own script (`wwwroot/usage.js`), with no chart library. The chart shows at most 7 series, the rest is merged into "Other".
+- **CSV export:** one row per day, module, connection, model, type and processing, with the same filters as the page. UTF-8 with BOM; the separator and headers follow the admin language. Values that a spreadsheet could take for a formula, such as model names starting with `@`, get a leading apostrophe.
 - **Custom batch providers** should fill in `AIBatchResult.Usage`.
 
 ## Localization

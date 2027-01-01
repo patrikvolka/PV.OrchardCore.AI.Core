@@ -80,10 +80,15 @@ The tests call the real service, so they are charged as normal use.
 
 ### Usage
 
-**Settings → Artificial Intelligence → Usage** shows how many tokens the modules used in the last 7, 30, 90 or 365 days. Tokens are the units providers charge by; one is roughly a part of a word.
+**Settings → Artificial Intelligence → Usage** shows how many tokens the modules used in the last 7, 30, 90 or 365 days, or in a **Custom period**. Tokens are the units providers charge by; one is roughly a part of a word.
 
+To narrow the overview down, choose a module, model, connection, type or processing and click **Show**. The filter applies to the numbers, charts, tables and export. **Reset** shows everything again.
+
+- **Tokens by day** is a chart of use over time. **Split chart by** colors it by module, model, or input and output. Point at a column to see exact numbers.
+- **Modules compared** and **Models compared** rank the biggest consumers.
+- **Export CSV** downloads daily totals for the filter you have selected. The file opens in Excel.
 - **By module** lists each module and the models it used. Tests from the **Test** page are listed under **AI Core**.
-- **By day** shows the course over time. The 365-day view is by month.
+- **By day** shows the course over time. Periods longer than 92 days are shown by month.
 - The **Batch** label marks bulk processing, which is usually cheaper.
 - **Without data** is the number of requests for which the provider did not report tokens, so the real usage is higher.
 

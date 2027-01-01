@@ -80,10 +80,15 @@ Testy volají skutečnou službu, takže se účtují jako běžné použití.
 
 ### Spotřeba
 
-**Nastavení → Umělá inteligence → Spotřeba** ukazuje, kolik tokenů moduly použily za posledních 7, 30, 90 nebo 365 dní. Token je jednotka, podle které poskytovatelé účtují, zhruba část slova.
+**Nastavení → Umělá inteligence → Spotřeba** ukazuje, kolik tokenů moduly použily za posledních 7, 30, 90 nebo 365 dní, případně za **Vlastní období**. Token je jednotka, podle které poskytovatelé účtují, zhruba část slova.
 
+Přehled zúžíte výběrem modulu, modelu, připojení, typu nebo zpracování a tlačítkem **Zobrazit**. Filtr platí pro čísla, grafy, tabulky i export. **Zrušit filtr** zobrazí znovu vše.
+
+- **Tokeny po dnech** je graf spotřeby v čase. **Rozdělit graf podle** ho obarví podle modulu, modelu, nebo na vstup a výstup. Po najetí na sloupec uvidíte přesná čísla.
+- **Srovnání modulů** a **Srovnání modelů** řadí největší spotřebitele.
+- **Exportovat CSV** stáhne denní součty podle právě zvoleného filtru. Soubor otevřete v Excelu.
 - **Podle modulů** vypisuje každý modul a modely, které použil. Zkoušky ze stránky **Test** najdete pod modulem **AI Core**.
-- **Po dnech** ukazuje průběh v čase. Přehled za 365 dní je po měsících.
+- **Po dnech** ukazuje průběh v čase. Období delší než 92 dní se vypisuje po měsících.
 - Štítek **Dávka** označuje hromadné zpracování, které bývá levnější.
 - **Bez údaje** je počet požadavků, u kterých poskytovatel tokeny neuvedl. Skutečná spotřeba je pak vyšší.
 

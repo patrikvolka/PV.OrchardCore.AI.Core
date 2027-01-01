@@ -179,6 +179,8 @@ Klienti z `IAIClientFactory` i dávky se měří automaticky, v modulech není p
 - **Tokeny:** čísla hlášená poskytovatelem. Vstup zahrnuje tokeny z cache, výstup i uvažování modelu. Volání bez tohoto údaje se počítají zvlášť. Neúspěšná volání se nepočítají.
 - **Uložení:** denní součty v tabulce `PV_AIUsageDaily`, den podle časového pásma webu. Zapisují se v odložené úloze po skončení požadavku a nemažou se. Z kódu se čtou přes `IAIUsageStore`.
 - **Omezení:** klient se musí použít ve stejném scope Orchard Core, ve kterém vznikl, jinak se spotřeba ztratí. Přerušená streamovaná odpověď nemá údaj o tokenech. Dávky se počítají ke dni zpracování výsledků, a to v rozsahu, který handler přečetl.
+- **Stránka:** filtr je v adrese, takže si pohled jde uložit do záložek. Grafy kreslí vlastní skript modulu (`wwwroot/usage.js`) bez knihovny. Graf ukazuje nejvýš 7 řad, zbytek slučuje do „Ostatní“.
+- **Export do CSV:** jeden řádek na den, modul, připojení, model, typ a zpracování, se stejným filtrem jako stránka. UTF-8 s BOM, oddělovač a záhlaví podle jazyka administrace. Hodnoty, které by tabulkový procesor mohl vzít jako vzorec (například názvy modelů začínající `@`), dostanou na začátek apostrof.
 - **Vlastní poskytovatel dávek** má vyplnit `AIBatchResult.Usage`.
 
 ## Lokalizace

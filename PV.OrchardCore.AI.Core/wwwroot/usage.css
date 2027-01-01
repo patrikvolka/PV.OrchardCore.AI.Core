@@ -1,0 +1,71 @@
+/* Grafy stránky Spotřeba. Barvy jsou ověřené pro barvoslepost v tomto pořadí, neměnit ho. */
+.ai-usage {
+    --ai-usage-0: #8a8a8a;
+    --ai-usage-1: #257de0;
+    --ai-usage-2: #f47230;
+    --ai-usage-3: #00b894;
+    --ai-usage-4: #f2a600;
+    --ai-usage-5: #ee7fac;
+    --ai-usage-6: #008a17;
+    --ai-usage-7: #6a4ce2;
+    --ai-usage-grid: #e7e7e7;
+    --ai-usage-axis: #c2c2c2;
+}
+
+[data-bs-theme=dark] .ai-usage {
+    --ai-usage-0: #8a8a8a;
+    --ai-usage-1: #338ced;
+    --ai-usage-2: #e76624;
+    --ai-usage-3: #00a888;
+    --ai-usage-4: #d28e05;
+    --ai-usage-5: #e24d8b;
+    --ai-usage-6: #0aac23;
+    --ai-usage-7: #9887ef;
+    --ai-usage-grid: #3a3f44;
+    --ai-usage-axis: #565c62;
+}
+
+.ai-usage-s0 { --ai-usage-color: var(--ai-usage-0); }
+.ai-usage-s1 { --ai-usage-color: var(--ai-usage-1); }
+.ai-usage-s2 { --ai-usage-color: var(--ai-usage-2); }
+.ai-usage-s3 { --ai-usage-color: var(--ai-usage-3); }
+.ai-usage-s4 { --ai-usage-color: var(--ai-usage-4); }
+.ai-usage-s5 { --ai-usage-color: var(--ai-usage-5); }
+.ai-usage-s6 { --ai-usage-color: var(--ai-usage-6); }
+.ai-usage-s7 { --ai-usage-color: var(--ai-usage-7); }
+
+.ai-usage-legend { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0 0 .5rem; padding: 0; list-style: none; font-size: .875rem; }
+.ai-usage-legend li { display: flex; align-items: center; gap: .4rem; }
+.ai-usage-swatch { flex: none; width: 12px; height: 12px; border-radius: 3px; background: var(--ai-usage-color); }
+
+.ai-usage-chart { position: relative; min-height: 260px; }
+.ai-usage-chart svg { display: block; width: 100%; height: 260px; overflow: visible; }
+.ai-usage-chart svg text { fill: var(--bs-secondary-color, #666); font-size: 12px; font-variant-numeric: tabular-nums; }
+.ai-usage-chart .grid { stroke: var(--ai-usage-grid); }
+.ai-usage-chart .axis { stroke: var(--ai-usage-axis); }
+.ai-usage-chart .mark { fill: var(--ai-usage-color); }
+.ai-usage-chart .band { fill: transparent; }
+.ai-usage-chart .band.active { fill: var(--bs-secondary-bg, #e9ecef); opacity: .6; }
+
+.ai-usage-tooltip {
+    position: absolute; top: 0; z-index: 5; max-width: 320px; padding: .5rem .75rem; pointer-events: none;
+    font-size: .8125rem; color: var(--bs-body-color); background: var(--bs-body-bg, #fff);
+    border: 1px solid var(--bs-border-color, #dee2e6); border-radius: .375rem; box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .15);
+}
+.ai-usage-tooltip div { display: flex; align-items: center; gap: .5rem; }
+.ai-usage-tooltip strong { font-variant-numeric: tabular-nums; }
+.ai-usage-tooltip .key { flex: none; width: 12px; height: 3px; border-radius: 2px; background: var(--ai-usage-color); }
+.ai-usage-tooltip .name { color: var(--bs-secondary-color, #666); overflow-wrap: anywhere; }
+
+.ai-usage-bars { display: grid; grid-template-columns: minmax(6rem, 38%) 1fr; gap: .5rem .75rem; align-items: center; margin: 0; font-size: .875rem; }
+.ai-usage-bars dt { font-weight: normal; overflow-wrap: anywhere; }
+.ai-usage-bars dd { display: flex; align-items: center; gap: .5rem; margin: 0; }
+.ai-usage-bars .track { flex: 1; }
+.ai-usage-bars .bar { height: 16px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--ai-usage-1); }
+.ai-usage-bars .value { flex: none; min-width: 5rem; text-align: right; font-variant-numeric: tabular-nums; }
+
+.ai-usage-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+@media print, (forced-colors: active) {
+    .ai-usage-swatch, .ai-usage-bars .bar, .ai-usage-tooltip .key, .ai-usage-chart .mark { forced-color-adjust: none; print-color-adjust: exact; }
+}

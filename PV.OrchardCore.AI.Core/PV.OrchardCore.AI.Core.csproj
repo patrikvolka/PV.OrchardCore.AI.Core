@@ -45,6 +45,7 @@
 		<PackageReference Include="OrchardCore.Data" Version="3.0.1" />
 		<PackageReference Include="OrchardCore.DisplayManagement" Version="3.0.1" />
 		<PackageReference Include="OrchardCore.Navigation.Core" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.ResourceManagement" Version="3.0.1" />
 		<PackageReference Include="OrchardCore.Settings" Version="3.0.1" />
 		<PackageReference Include="Microsoft.Extensions.AI.Abstractions" Version="11.0.0" />
 		<PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="11.0.0" />

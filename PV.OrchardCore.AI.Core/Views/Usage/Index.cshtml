@@ -1,22 +1,104 @@
 @model UsageIndexViewModel
+@using System.Globalization
+@using System.Text.Json
+@{
+    var filter = Model.Filter;
+    var invariant = CultureInfo.InvariantCulture;
+    var barCharts = new[] { (Title: T["Modules compared"], Bars: Model.ModuleBars), (Title: T["Models compared"], Bars: Model.ModelBars) };
+}
+
+<style asp-name="PV-AI-Usage" at="Head"></style>
+<script asp-name="PV-AI-Usage" at="Foot"></script>
 
 <zone Name="Title"><h1>@T["AI usage"]</h1></zone>
 
 <p class="text-muted">@T["Tokens used by modules that call AI through AI Core. Numbers come from the responses of the providers and appear here after the request finishes. The invoice of the provider is decisive for billing."]</p>
 
-<div class="btn-group mb-3" role="group" aria-label="@T["Period"]">
-    @foreach (var days in UsageIndexViewModel.AllowedDays)
-    {
-        <a asp-action="Index" asp-route-days="@days"
-           class="btn btn-sm @(days == Model.Days ? "btn-primary" : "btn-outline-secondary")"
-           aria-current="@(days == Model.Days ? "true" : null)">@T["Last {0} days", days]</a>
-    }
-</div>
+<form asp-action="Index" method="get" class="row g-2 align-items-end mb-2">
+    <div class="col-6 col-md-auto">
+        <label class="form-label small mb-1" for="ai-usage-days">@T["Period"]</label>
+        <select class="form-select form-select-sm" id="ai-usage-days" name="Days">
+            @foreach (var days in UsageFilter.AllowedDays)
+            {
+                <option value="@days" selected="@(filter.Days == days)">@T["Last {0} days", days]</option>
+            }
+            <option value="@UsageFilter.CustomDays" selected="@(filter.Days == UsageFilter.CustomDays)">@T["Custom period"]</option>
+        </select>
+    </div>
+    <div class="col-6 col-md-auto ai-usage-custom">
+        <label class="form-label small mb-1" for="ai-usage-from">@T["From"]</label>
+        <input class="form-control form-control-sm" type="date" id="ai-usage-from" name="From" value="@Model.From.ToString("yyyy-MM-dd", invariant)" />
+    </div>
+    <div class="col-6 col-md-auto ai-usage-custom">
+        <label class="form-label small mb-1" for="ai-usage-to">@T["To"]</label>
+        <input class="form-control form-control-sm" type="date" id="ai-usage-to" name="To" value="@Model.To.ToString("yyyy-MM-dd", invariant)" />
+    </div>
+    <div class="col-6 col-md-auto">
+        <label class="form-label small mb-1" for="ai-usage-module">@T["Module"]</label>
+        <select class="form-select form-select-sm" id="ai-usage-module" name="Module">
+            <option value="">@T["All"]</option>
+            @foreach (var option in Model.ModuleOptions)
+            {
+                <option value="@option.Value" selected="@(filter.Module == option.Value)">@option.Text</option>
+            }
+        </select>
+    </div>
+    <div class="col-6 col-md-auto">
+        <label class="form-label small mb-1" for="ai-usage-model">@T["Model"]</label>
+        <select class="form-select form-select-sm" id="ai-usage-model" name="Model">
+            <option value="">@T["All"]</option>
+            @foreach (var option in Model.ModelOptions)
+            {
+                <option value="@option.Value" selected="@(filter.Model == option.Value)">@option.Text</option>
+            }
+        </select>
+    </div>
+    <div class="col-6 col-md-auto">
+        <label class="form-label small mb-1" for="ai-usage-connection">@T["Connection"]</label>
+        <select class="form-select form-select-sm" id="ai-usage-connection" name="Connection">
+            <option value="">@T["All"]</option>
+            @foreach (var option in Model.ConnectionOptions)
+            {
+                <option value="@option.Value" selected="@(filter.Connection == option.Value)">@option.Text</option>
+            }
+        </select>
+    </div>
+    <div class="col-6 col-md-auto">
+        <label class="form-label small mb-1" for="ai-usage-type">@T["Type"]</label>
+        <select class="form-select form-select-sm" id="ai-usage-type" name="Type">
+            <option value="">@T["All"]</option>
+            <option value="@AIModelType.Chat" selected="@(filter.Type == AIModelType.Chat)">@T["Chat"]</option>
+            <option value="@AIModelType.Embedding" selected="@(filter.Type == AIModelType.Embedding)">@T["Embeddings"]</option>
+            <option value="@AIModelType.Image" selected="@(filter.Type == AIModelType.Image)">@T["Images"]</option>
+        </select>
+    </div>
+    <div class="col-6 col-md-auto">
+        <label class="form-label small mb-1" for="ai-usage-processing">@T["Processing"]</label>
+        <select class="form-select form-select-sm" id="ai-usage-processing" name="Processing">
+            <option value="">@T["All"]</option>
+            <option value="@UsageProcessing.Realtime" selected="@(filter.Processing == UsageProcessing.Realtime)">@T["Real-time"]</option>
+            <option value="@UsageProcessing.Batch" selected="@(filter.Processing == UsageProcessing.Batch)">@T["Batch"]</option>
+        </select>
+    </div>
+    <div class="col-6 col-md-auto">
+        <label class="form-label small mb-1" for="ai-usage-split">@T["Split chart by"]</label>
+        <select class="form-select form-select-sm" id="ai-usage-split" name="SplitBy">
+            <option value="@UsageSplit.Module" selected="@(filter.SplitBy == UsageSplit.Module)">@T["Module"]</option>
+            <option value="@UsageSplit.Model" selected="@(filter.SplitBy == UsageSplit.Model)">@T["Model"]</option>
+            <option value="@UsageSplit.Direction" selected="@(filter.SplitBy == UsageSplit.Direction)">@T["Input / output"]</option>
+        </select>
+    </div>
+    <div class="col-12 col-md-auto d-flex gap-2">
+        <button type="submit" class="btn btn-sm btn-primary">@T["Show"]</button>
+        <a asp-action="Index" class="btn btn-sm btn-outline-secondary">@T["Reset"]</a>
+        <button type="submit" class="btn btn-sm btn-outline-secondary" formaction="@Url.Action("Export")">@T["Export CSV"]</button>
+    </div>
+</form>
 <p class="small text-muted">@Model.From.ToString("d") – @Model.To.ToString("d")</p>
 
 @if (Model.Modules.Count == 0)
 {
-    <div class="alert alert-info">@T["No AI usage has been recorded in this period."]</div>
+    <div class="alert alert-info">@T["No AI usage matches the selected period and filters."]</div>
 }
 else
 {
@@ -44,6 +126,57 @@ else
         <div class="alert alert-warning">@T["Requests without token data: {0}. The provider did not report their usage (typically image generators, some embedding models and interrupted answers), so the real usage is higher.", Model.Totals.RequestsWithoutUsage.ToString("N0")]</div>
     }
 
+    @if (Model.Totals.TotalTokens > 0)
+    {
+        <div class="ai-usage mb-4">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h2 class="h5">@(Model.ByMonth ? T["Tokens by month"] : T["Tokens by day"])</h2>
+                    @if (Model.Chart.Series.Count > 1)
+                    {
+                        <ul class="ai-usage-legend">
+                            @foreach (var series in Model.Chart.Series)
+                            {
+                                <li><span class="ai-usage-swatch ai-usage-s@(series.Slot)"></span>@series.Name</li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="small text-muted mb-2">@Model.Chart.Series[0].Name</p>
+                    }
+                    <div id="ai-usage-chart" class="ai-usage-chart"
+                         data-locale="@CultureInfo.CurrentUICulture.Name"
+                         data-total="@T["Total tokens"]"
+                         data-label="@T["Column chart of tokens over time. Use the arrow keys to read the values; the totals are also in the table below."]"></div>
+                    <script type="application/json" id="ai-usage-data">@Html.Raw(JsonSerializer.Serialize(Model.Chart, JsonSerializerOptions.Web))</script>
+                </div>
+            </div>
+            <div class="row g-3">
+                @foreach (var chart in barCharts.Where(c => c.Bars.Count > 1))
+                {
+                    <div class="col-lg-6">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h2 class="h5">@chart.Title</h2>
+                                <dl class="ai-usage-bars">
+                                    @foreach (var bar in chart.Bars)
+                                    {
+                                        <dt>@bar.Name</dt>
+                                        <dd>
+                                            <div class="track"><div class="bar" style="width:@bar.Percent.ToString("0.##", invariant)%"></div></div>
+                                            <span class="value">@bar.Tokens.ToString("N0")</span>
+                                        </dd>
+                                    }
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
     <h2 class="h4">@T["By module"]</h2>
     <div class="table-responsive mb-4">
         <table class="table table-sm align-middle">
@@ -61,7 +194,7 @@ else
             <tbody>
                 @foreach (var module in Model.Modules)
                 {
-                    <tr class="table-light fw-semibold">
+                    <tr class="table-active fw-semibold">
                         <td>
                             @module.ModuleName
                             @if (module.ModuleName != module.ModuleId)
@@ -81,7 +214,7 @@ else
                         <tr>
                             <td class="ps-4">
                                 <code>@item.ModelName</code>
-                                <span class="badge bg-light text-dark border">@(item.ModelType switch { AIModelType.Embedding => T["Embeddings"], AIModelType.Image => T["Images"], _ => T["Chat"] })</span>
+                                <span class="badge bg-body-secondary text-body border">@(item.ModelType switch { AIModelType.Embedding => T["Embeddings"], AIModelType.Image => T["Images"], _ => T["Chat"] })</span>
                                 @if (item.IsBatch)
                                 {
                                     <span class="badge bg-secondary">@T["Batch"]</span>

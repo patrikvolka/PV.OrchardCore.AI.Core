@@ -8,7 +8,7 @@ Shared AI access for [Orchard Core](https://orchardcore.net/) 3.0.1 modules (.NE
 - Chat, embeddings and image generation
 - Catalog of enabled models and an `<ai-model-picker>` tag helper for module settings
 - Batch processing with results delivered in the background
-- Usage statistics: tokens by module, model and day
+- Usage statistics: tokens by module, model and day, with filters, charts and CSV export
 - Keys encrypted separately for each tenant
 
 Anthropic, batches in the OpenAI format and image generation are **experimental**: they have not yet been tested against the real APIs.
