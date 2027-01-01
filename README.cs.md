@@ -204,4 +204,4 @@ Vydání nové verze popisuje [RELEASING.md](RELEASING.md).
 
 ## Licence
 
-[MIT](LICENSE) © 2023–2026 [Patrik Volka](https://patrik-volka.cz)
+[MIT](LICENSE) © 2023–současnost [Patrik Volka](https://patrik-volka.cz)
