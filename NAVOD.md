@@ -88,7 +88,7 @@ Testy volají skutečnou službu, takže se účtují jako běžné použití.
 
 ## 7. Oprávnění
 
-Role **Administrator** má přístup automaticky. Jiné roli ho přidělíte v **Zabezpečení → Role** oprávněním **Manage AI connections and models**. Dávejte ho jen důvěryhodným správcům, protože určuje, kam web posílá data.
+Role **Administrator** má přístup automaticky. Jiné roli ho přidělíte v **Řízení přístupu → Role** oprávněním **Manage AI connections and models**. Dávejte ho jen důvěryhodným správcům, protože určuje, kam web posílá data.
 
 ## 8. Řešení problémů
 
