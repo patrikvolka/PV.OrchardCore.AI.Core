@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Microsoft.Extensions.AI;
 using OpenAI;
 using OpenAI.Batch;
 using OpenAI.Files;
@@ -248,15 +249,17 @@ public sealed partial class OpenAICompatibleProvider : IAIBatchProvider
             return new AIBatchResult(customId, false, null, message ?? $"HTTP {statusCode}");
         }
 
+        var usage = ReadUsage(body);
+
         if (type == AIModelType.Embedding)
         {
             if (body.TryGetProperty("data", out var data) && data.ValueKind == JsonValueKind.Array && data.GetArrayLength() > 0 &&
                 data[0].TryGetProperty("embedding", out var embedding) && embedding.ValueKind == JsonValueKind.Array)
             {
-                return new AIBatchResult(customId, true, null, null, embedding.EnumerateArray().Select(v => v.GetSingle()).ToArray());
+                return new AIBatchResult(customId, true, null, null, embedding.EnumerateArray().Select(v => v.GetSingle()).ToArray()) { Usage = usage };
             }
 
-            return new AIBatchResult(customId, false, null, "empty embedding");
+            return new AIBatchResult(customId, false, null, "empty embedding") { Usage = usage };
         }
 
         if (body.TryGetProperty("choices", out var choices) && choices.ValueKind == JsonValueKind.Array && choices.GetArrayLength() > 0 &&
@@ -265,11 +268,27 @@ public sealed partial class OpenAICompatibleProvider : IAIBatchProvider
             var text = GetString(message2, "content");
             if (!string.IsNullOrEmpty(text))
             {
-                return new AIBatchResult(customId, true, text, null);
+                return new AIBatchResult(customId, true, text, null) { Usage = usage };
             }
         }
 
-        return new AIBatchResult(customId, false, null, "empty response");
+        return new AIBatchResult(customId, false, null, "empty response") { Usage = usage };
+    }
+
+    /// <summary>Spotřeba z těla odpovědi (<c>usage</c>), nebo <c>null</c>, když chybí.</summary>
+    private static UsageDetails? ReadUsage(JsonElement body)
+    {
+        if (!body.TryGetProperty("usage", out var usage) || usage.ValueKind != JsonValueKind.Object)
+        {
+            return null;
+        }
+
+        return new UsageDetails
+        {
+            InputTokenCount = GetInt(usage, "prompt_tokens"),
+            OutputTokenCount = GetInt(usage, "completion_tokens"),
+            TotalTokenCount = GetInt(usage, "total_tokens"),
+        };
     }
 
     private static string? GetBatchError(JsonElement root)

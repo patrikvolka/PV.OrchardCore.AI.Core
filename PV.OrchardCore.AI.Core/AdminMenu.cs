@@ -24,6 +24,11 @@ public sealed class AdminMenu(IStringLocalizer<AdminMenu> localizer) : AdminNavi
                         .Action("Index", "Batches", new { area = "PV.OrchardCore.AI.Core" })
                         .Permission(Permissions.ManageAIConnections)
                         .LocalNav())
+                    .Add(S["Usage"], S["Usage"].PrefixPosition(), usage => usage
+                        .Id("pv-ai-usage")
+                        .Action("Index", "Usage", new { area = "PV.OrchardCore.AI.Core" })
+                        .Permission(Permissions.ManageAIConnections)
+                        .LocalNav())
                     .Add(S["Test"], S["Test"].PrefixPosition(), test => test
                         .Id("pv-ai-test")
                         .Action("Index", "Test", new { area = "PV.OrchardCore.AI.Core" })

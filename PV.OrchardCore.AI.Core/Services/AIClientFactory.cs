@@ -1,33 +1,73 @@
+using System.Reflection;
 using Microsoft.Extensions.AI;
 using PV.OrchardCore.AI.Core.Models;
 
 namespace PV.OrchardCore.AI.Core.Services;
 
+/// <summary>
+/// Výchozí <see cref="IAIClientFactory"/>. Klienty obaluje měřením spotřeby.
+/// </summary>
 public sealed class AIClientFactory(
     IAIConnectionStore store,
-    IEnumerable<IAIProvider> providers) : IAIClientFactory
+    IEnumerable<IAIProvider> providers,
+    IAIUsageRecorder usageRecorder) : IAIClientFactory
 {
-    public async Task<IChatClient> GetChatClientAsync(string modelId)
+    // Metody bez ID modulu nesmí být async: GetCallingAssembly by pak nevrátilo volající modul.
+
+    /// <inheritdoc/>
+    public Task<IChatClient> GetChatClientAsync(string modelId)
+        => GetChatClientAsync(modelId, GetModuleId(Assembly.GetCallingAssembly()));
+
+    /// <inheritdoc/>
+    public Task<IEmbeddingGenerator<string, Embedding<float>>> GetEmbeddingGeneratorAsync(string modelId)
+        => GetEmbeddingGeneratorAsync(modelId, GetModuleId(Assembly.GetCallingAssembly()));
+
+    /// <inheritdoc/>
+    public Task<IImageGenerator> GetImageGeneratorAsync(string modelId)
+        => GetImageGeneratorAsync(modelId, GetModuleId(Assembly.GetCallingAssembly()));
+
+    /// <inheritdoc/>
+    public async Task<IChatClient> GetChatClientAsync(string modelId, string moduleId)
     {
         var resolved = await AIModelResolver.ResolveAsync(store, providers, modelId, AIModelType.Chat);
 
-        return resolved.Provider.CreateChatClient(resolved.Context, resolved.Model.ModelName);
-    }
-
-    public async Task<IEmbeddingGenerator<string, Embedding<float>>> GetEmbeddingGeneratorAsync(string modelId)
-    {
-        var resolved = await AIModelResolver.ResolveAsync(store, providers, modelId, AIModelType.Embedding);
-
-        return resolved.Provider.CreateEmbeddingGenerator(resolved.Context, resolved.Model.ModelName);
+        return new UsageTrackingChatClient(
+            resolved.Provider.CreateChatClient(resolved.Context, resolved.Model.ModelName),
+            CreateUsageContext(resolved, moduleId));
     }
 
     /// <inheritdoc/>
-    public async Task<IImageGenerator> GetImageGeneratorAsync(string modelId)
+    public async Task<IEmbeddingGenerator<string, Embedding<float>>> GetEmbeddingGeneratorAsync(string modelId, string moduleId)
+    {
+        var resolved = await AIModelResolver.ResolveAsync(store, providers, modelId, AIModelType.Embedding);
+
+        return new UsageTrackingEmbeddingGenerator(
+            resolved.Provider.CreateEmbeddingGenerator(resolved.Context, resolved.Model.ModelName),
+            CreateUsageContext(resolved, moduleId));
+    }
+
+    /// <inheritdoc/>
+    public async Task<IImageGenerator> GetImageGeneratorAsync(string modelId, string moduleId)
     {
         var resolved = await AIModelResolver.ResolveAsync(store, providers, modelId, AIModelType.Image);
 
         // Resolver ověřil, že poskytovatel rozhraní implementuje.
-        return ((IAIImageGenerationProvider)resolved.Provider).CreateImageGenerator(resolved.Context, resolved.Model.ModelName);
+        return new UsageTrackingImageGenerator(
+            ((IAIImageGenerationProvider)resolved.Provider).CreateImageGenerator(resolved.Context, resolved.Model.ModelName),
+            CreateUsageContext(resolved, moduleId));
+    }
+
+    /// <summary>ID modulu podle sestavení (v Orchard Core je ID modulu názvem jeho sestavení).</summary>
+    /// <param name="assembly">Sestavení modulu.</param>
+    /// <returns>ID modulu.</returns>
+    internal static string GetModuleId(Assembly assembly) => assembly.GetName().Name ?? "unknown";
+
+    private AIUsageContext CreateUsageContext(ResolvedAIModel resolved, string moduleId)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(moduleId);
+        usageRecorder.Attach();
+
+        return new AIUsageContext(usageRecorder, moduleId, resolved.Context.Connection.Name, resolved.Model.ModelName, resolved.Model.Type);
     }
 }
 

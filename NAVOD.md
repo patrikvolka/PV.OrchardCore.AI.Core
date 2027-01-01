@@ -78,6 +78,17 @@ Testy volají skutečnou službu, takže se účtují jako běžné použití.
 
 **Nastavení → Umělá inteligence → Dávky** ukazuje hromadné úlohy, které moduly odeslaly. Stav se kontroluje každých 5 minut a dokončené dávky zůstávají v přehledu 30 dní. Rozpracovanou dávku ukončíte tlačítkem **Zrušit**. Výsledky už hotových požadavků se ještě doručí.
 
+### Spotřeba
+
+**Nastavení → Umělá inteligence → Spotřeba** ukazuje, kolik tokenů moduly použily za posledních 7, 30, 90 nebo 365 dní. Token je jednotka, podle které poskytovatelé účtují, zhruba část slova.
+
+- **Podle modulů** vypisuje každý modul a modely, které použil. Zkoušky ze stránky **Test** najdete pod modulem **AI Core**.
+- **Po dnech** ukazuje průběh v čase. Přehled za 365 dní je po měsících.
+- Štítek **Dávka** označuje hromadné zpracování, které bývá levnější.
+- **Bez údaje** je počet požadavků, u kterých poskytovatel tokeny neuvedl. Skutečná spotřeba je pak vyšší.
+
+Počítá se až od instalace této verze, dřívější použití v přehledu není. Stránka neukazuje ceny, pro platbu je rozhodující vyúčtování poskytovatele.
+
 ## 6. Běžné úlohy
 
 - **Výměna klíče:** u připojení klikněte na **Upravit**, zadejte nový klíč a uložte. Prázdné pole znamená, že zůstane původní klíč.
@@ -100,6 +111,7 @@ Role **Administrator** má přístup automaticky. Jiné roli ho přidělíte v *
 | Modul hlásí **Není povolen žádný vhodný AI model** | Povolte model správného typu a zaškrtněte schopnosti, které modul potřebuje. |
 | Modul hlásí **Vybraný AI model už není povolený** | Model znovu povolte, nebo v modulu vyberte jiný. |
 | Štítek **Nenabízen** u modelu | Poskytovatel model už nemá v nabídce. Vyberte v modulech náhradu. |
+| Modul chybí v přehledu **Spotřeba** | Ve zvoleném období AI nepoužil, nebo ji nevolá přes AI Core. |
 | Odpověď skončí vypršením času | Zvyšte **Časový limit (sekundy)**, nebo použijte rychlejší model. |
 | Schopnost **Dávky** je zapnutá, ale odeslání dávky selže | Služba hromadné zpracování nepodporuje, což je u lokálních serverů běžné. Schopnost vypněte. |
 | Dávka má stav **Čeká na modul** | Modul, který ji odeslal, je vypnutý. Po jeho zapnutí se výsledky zpracují. |

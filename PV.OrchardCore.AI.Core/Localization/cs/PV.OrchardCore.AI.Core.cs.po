@@ -26,6 +26,10 @@ msgid "Batches"
 msgstr "Dávky"
 
 msgctxt "PV.OrchardCore.AI.Core.AdminMenu"
+msgid "Usage"
+msgstr "Spotřeba"
+
+msgctxt "PV.OrchardCore.AI.Core.AdminMenu"
 msgid "Test"
 msgstr "Test"
 
@@ -605,3 +609,92 @@ msgstr "Uložit"
 msgctxt "PV.OrchardCore.AI.Core.Views.Admin.Models"
 msgid "Back to connections"
 msgstr "Zpět na připojení"
+
+# Spotřeba
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "AI usage"
+msgstr "Spotřeba AI"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Tokens used by modules that call AI through AI Core. Numbers come from the responses of the providers and appear here after the request finishes. The invoice of the provider is decisive for billing."
+msgstr "Tokeny spotřebované moduly, které volají AI přes AI Core. Čísla pocházejí z odpovědí poskytovatelů a objeví se tu po dokončení požadavku. Pro platbu je rozhodující vyúčtování poskytovatele."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Period"
+msgstr "Období"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Last {0} days"
+msgstr "Posledních {0} dní"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "No AI usage has been recorded in this period."
+msgstr "V tomto období není zaznamenaná žádná spotřeba AI."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Total tokens"
+msgstr "Tokeny celkem"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Input tokens"
+msgstr "Vstupní tokeny"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Output tokens"
+msgstr "Výstupní tokeny"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Requests"
+msgstr "Požadavky"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Requests without token data: {0}. The provider did not report their usage (typically image generators, some embedding models and interrupted answers), so the real usage is higher."
+msgstr "Požadavky bez údaje o tokenech: {0}. Poskytovatel u nich spotřebu neuvedl (typicky generátory obrázků, některé embeddingové modely a přerušené odpovědi), skutečná spotřeba je proto vyšší."
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "By module"
+msgstr "Podle modulů"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Module / model"
+msgstr "Modul / model"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Without data"
+msgstr "Bez údaje"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Share"
+msgstr "Podíl"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Embeddings"
+msgstr "Embeddingy"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Images"
+msgstr "Obrázky"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Chat"
+msgstr "Chat"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Batch"
+msgstr "Dávka"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "By month"
+msgstr "Po měsících"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "By day"
+msgstr "Po dnech"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Month"
+msgstr "Měsíc"
+
+msgctxt "PV.OrchardCore.AI.Core.Views.Usage.Index"
+msgid "Day"
+msgstr "Den"

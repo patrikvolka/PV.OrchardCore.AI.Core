@@ -31,7 +31,11 @@ public sealed class AIEmbeddingBatchRequest
 /// <summary>
 /// Výsledek jednoho požadavku dávky. U chatové dávky je vyplněný <see cref="Text"/>, u embeddingové <see cref="Embedding"/>.
 /// </summary>
-public sealed record AIBatchResult(string CustomId, bool Succeeded, string? Text, string? Error, float[]? Embedding = null);
+public sealed record AIBatchResult(string CustomId, bool Succeeded, string? Text, string? Error, float[]? Embedding = null)
+{
+    /// <summary>Spotřeba požadavku, pokud ji poskytovatel uvedl.</summary>
+    public UsageDetails? Usage { get; init; }
+}
 
 /// <summary>
 /// Výsledek odeslání dávky poskytovateli.

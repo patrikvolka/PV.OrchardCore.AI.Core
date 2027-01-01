@@ -85,7 +85,7 @@ public sealed class AnthropicProvider : IAIProvider, IAIBatchProvider
             if (result.TryPickSucceeded(out var succeeded))
             {
                 var text = string.Concat(succeeded.Message.Content.Select(b => b.Value).OfType<TextBlock>().Select(t => t.Text));
-                yield return new AIBatchResult(item.CustomID, true, text, null);
+                yield return new AIBatchResult(item.CustomID, true, text, null) { Usage = ToUsageDetails(succeeded.Message.Usage) };
             }
             else if (result.TryPickErrored(out var errored))
             {
@@ -104,6 +104,14 @@ public sealed class AnthropicProvider : IAIProvider, IAIBatchProvider
 
     public async Task CancelAsync(AIConnectionContext connection, AIBatchHandle batchHandle, CancellationToken cancellationToken)
         => await CreateClient(connection).Messages.Batches.Cancel(batchHandle.ProviderBatchId, cancellationToken: cancellationToken);
+
+    /// <summary>Převede spotřebu na společný typ. Anthropic uvádí tokeny z cache mimo <c>input_tokens</c>.</summary>
+    private static UsageDetails ToUsageDetails(Usage usage) => new()
+    {
+        InputTokenCount = usage.InputTokens + (usage.CacheCreationInputTokens ?? 0) + (usage.CacheReadInputTokens ?? 0),
+        CachedInputTokenCount = usage.CacheReadInputTokens,
+        OutputTokenCount = usage.OutputTokens,
+    };
 
     private static Batches.Request ToBatchRequest(string modelName, AIBatchRequest request)
     {

@@ -100,6 +100,10 @@ public interface IAIModelCatalog
 /// <summary>
 /// Vytváří klienty pro modely z katalogu. Klienta po použití uvolněte (<c>using</c>).
 /// </summary>
+/// <remarks>
+/// Spotřeba tokenů se připisuje modulu, ze kterého se metoda volá (podle názvu sestavení). Když model volá
+/// sdílená knihovna za jiný modul, použijte přetížení s ID modulu.
+/// </remarks>
 public interface IAIClientFactory
 {
     /// <exception cref="AIModelNotAvailableException">Model není v katalogu povolený nebo nejde použít.</exception>
@@ -113,6 +117,27 @@ public interface IAIClientFactory
     /// <returns>Generátor obrázků; po použití ho uvolněte.</returns>
     /// <exception cref="AIModelNotAvailableException">Model není v katalogu povolený, není obrázkový nebo ho poskytovatel neumí.</exception>
     Task<IImageGenerator> GetImageGeneratorAsync(string modelId);
+
+    /// <summary>Vytvoří chatového klienta a spotřebu připíše zadanému modulu.</summary>
+    /// <param name="modelId">Stabilní ID položky katalogu.</param>
+    /// <param name="moduleId">ID modulu, kterému se spotřeba připíše.</param>
+    /// <returns>Chatový klient; po použití ho uvolněte.</returns>
+    /// <exception cref="AIModelNotAvailableException">Model není v katalogu povolený nebo nejde použít.</exception>
+    Task<IChatClient> GetChatClientAsync(string modelId, string moduleId) => GetChatClientAsync(modelId);
+
+    /// <summary>Vytvoří generátor embeddingů a spotřebu připíše zadanému modulu.</summary>
+    /// <param name="modelId">Stabilní ID položky katalogu.</param>
+    /// <param name="moduleId">ID modulu, kterému se spotřeba připíše.</param>
+    /// <returns>Generátor embeddingů; po použití ho uvolněte.</returns>
+    /// <exception cref="AIModelNotAvailableException">Model není v katalogu povolený nebo nejde použít.</exception>
+    Task<IEmbeddingGenerator<string, Embedding<float>>> GetEmbeddingGeneratorAsync(string modelId, string moduleId) => GetEmbeddingGeneratorAsync(modelId);
+
+    /// <summary>Vytvoří generátor obrázků a spotřebu připíše zadanému modulu.</summary>
+    /// <param name="modelId">Stabilní ID položky katalogu.</param>
+    /// <param name="moduleId">ID modulu, kterému se spotřeba připíše.</param>
+    /// <returns>Generátor obrázků; po použití ho uvolněte.</returns>
+    /// <exception cref="AIModelNotAvailableException">Model není v katalogu povolený, není obrázkový nebo ho poskytovatel neumí.</exception>
+    Task<IImageGenerator> GetImageGeneratorAsync(string modelId, string moduleId) => GetImageGeneratorAsync(modelId);
 }
 
 /// <summary>

@@ -1,8 +1,10 @@
 using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.BackgroundTasks;
+using OrchardCore.Data.Migration;
 using OrchardCore.Modules;
 using OrchardCore.Navigation;
 using OrchardCore.Security.Permissions;
+using PV.OrchardCore.AI.Core.Migrations;
 using PV.OrchardCore.AI.Core.Providers;
 using PV.OrchardCore.AI.Core.Services;
 using PV.OrchardCore.AI.Core.Tasks;
@@ -19,6 +21,11 @@ public sealed class Startup : StartupBase
         services.AddScoped<IAIConnectionStore, AIConnectionStore>();
         services.AddScoped<IAIModelCatalog, AIModelCatalog>();
         services.AddScoped<IAIClientFactory, AIClientFactory>();
+
+        // Statistika spotřeby: klienti z továrny a dávky ji hlásí do recorderu, ten ji uloží po skončení požadavku.
+        services.AddScoped<IAIUsageStore, AIUsageStore>();
+        services.AddScoped<IAIUsageRecorder, AIUsageRecorder>();
+        services.AddDataMigration<AIUsageMigrations>();
 
         // Batch API: evidence dávek a úloha na pozadí, která doručuje výsledky handlerům modulů.
         services.AddScoped<IAIBatchManager, AIBatchManager>();

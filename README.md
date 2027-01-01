@@ -20,6 +20,7 @@ The administrator guide is in [GUIDE.md](GUIDE.md).
 - **Model types:** chat, embeddings, image generation
 - **Catalog of enabled models** with their capabilities (tools, image input, JSON output, batches)
 - **Batch processing** through the providers' Batch APIs, with results delivered to the module in the background
+- **Usage statistics:** tokens by module, model and day
 - **Encrypted keys**, separate for each tenant
 - **`<ai-model-picker>`** tag helper for module settings
 - **Test page** in the admin for chat, embeddings and batches
@@ -184,6 +185,16 @@ The model must have the **Batches** capability enabled in the catalog. For OpenA
 
 A background task checks the batches every 5 minutes. On a web farm, a distributed lock lets only one instance do it. Administrators can see and cancel batches in **Settings → Artificial Intelligence → Batches**. If the module with the handler is disabled, the results wait until it is enabled again.
 
+## Usage statistics
+
+Clients from `IAIClientFactory` and batches are measured automatically, so modules need no changes. Administrators see the results in **Settings → Artificial Intelligence → Usage**.
+
+- **Module:** the usage belongs to the module whose assembly calls the factory. For batches, it is the assembly of the result handler. If a shared library calls AI on behalf of another module, pass the module ID: `GetChatClientAsync(modelId, "MyModule")`. The overload also exists for embeddings and images.
+- **Tokens:** numbers reported by the provider. Input includes cached tokens, output includes reasoning. Calls without this data are counted separately. Failed calls are not counted.
+- **Storage:** daily totals in the table `PV_AIUsageDaily`, by day in the time zone of the site. They are written in a deferred task after the request ends and are never deleted. To read them from code, use `IAIUsageStore`.
+- **Limits:** a client must be used within the Orchard Core scope in which it was created, otherwise its usage is lost. An interrupted streamed answer has no token data. Batches are counted on the day their results are processed, including the part the handler has read.
+- **Custom batch providers** should fill in `AIBatchResult.Usage`.
+
 ## Localization
 
 All texts are localizable. For the Czech translation, copy `PV.OrchardCore.AI.Core/Localization/cs/PV.OrchardCore.AI.Core.cs.po` to `Localization/cs/` of your web project. Code comments are in Czech.
@@ -191,9 +202,9 @@ All texts are localizable. For the Czech translation, copy `PV.OrchardCore.AI.Co
 ## Known limitations
 
 - Google works only through the Gemini Developer API with a key, not through Vertex AI.
-- There is no overview of which modules use a model.
+- There is no overview of which modules have a model selected. Usage statistics show only modules that have already called it.
 - Modules are not notified when an embedding model changes, so they must handle reindexing themselves.
-- Calls are not logged or measured.
+- Usage is counted in tokens only, without prices. Individual calls and their content are not logged.
 
 ## Development
 

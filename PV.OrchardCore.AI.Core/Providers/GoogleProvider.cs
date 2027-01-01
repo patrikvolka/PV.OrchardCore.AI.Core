@@ -171,9 +171,11 @@ public sealed class GoogleProvider : IAIProvider, IAIBatchProvider, IAIImageGene
             var parts = item.Response?.Candidates?.FirstOrDefault()?.Content?.Parts;
             var text = parts is null ? null : string.Concat(parts.Where(p => p.Thought != true).Select(p => p.Text));
 
+            var usage = ToUsageDetails(item.Response?.UsageMetadata);
+
             yield return string.IsNullOrEmpty(text)
-                ? new AIBatchResult(customId, false, null, "empty response")
-                : new AIBatchResult(customId, true, text, null);
+                ? new AIBatchResult(customId, false, null, "empty response") { Usage = usage }
+                : new AIBatchResult(customId, true, text, null) { Usage = usage };
         }
     }
 
@@ -220,7 +222,7 @@ public sealed class GoogleProvider : IAIProvider, IAIBatchProvider, IAIImageGene
 
             var values = FindEmbeddingValues(item);
             results.Add(values is { Length: > 0 }
-                ? new AIBatchResult(customId, true, null, null, values)
+                ? new AIBatchResult(customId, true, null, null, values) { Usage = ReadEmbeddingUsage(item) }
                 : new AIBatchResult(customId, false, null, "empty embedding"));
         }
 
@@ -272,6 +274,63 @@ public sealed class GoogleProvider : IAIProvider, IAIBatchProvider, IAIImageGene
             => embedding.TryGetProperty("values", out var values) && values.ValueKind == System.Text.Json.JsonValueKind.Array
                 ? values.EnumerateArray().Select(v => v.GetSingle()).ToArray()
                 : null;
+    }
+
+    /// <summary>Spotřeba z položky embeddingové dávky: response.usageMetadata.promptTokenCount, případně response.tokenCount.</summary>
+    private static UsageDetails? ReadEmbeddingUsage(System.Text.Json.JsonElement item)
+    {
+        var source = item.TryGetProperty("response", out var response) ? response : item;
+
+        if (source.TryGetProperty("usageMetadata", out var metadata) && metadata.ValueKind == System.Text.Json.JsonValueKind.Object &&
+            ReadCount(metadata, "promptTokenCount") is { } promptTokens)
+        {
+            return new UsageDetails { InputTokenCount = promptTokens };
+        }
+
+        return ReadCount(source, "tokenCount") is { } tokens ? new UsageDetails { InputTokenCount = tokens } : null;
+
+        // Gemini zapisuje int64 jako řetězec, int32 jako číslo.
+        static long? ReadCount(System.Text.Json.JsonElement element, string name)
+        {
+            if (!element.TryGetProperty(name, out var value))
+            {
+                return null;
+            }
+
+            return value.ValueKind switch
+            {
+                System.Text.Json.JsonValueKind.Number when value.TryGetInt64(out var number) => number,
+                System.Text.Json.JsonValueKind.String when long.TryParse(value.GetString(), System.Globalization.CultureInfo.InvariantCulture, out var number) => number,
+                _ => null,
+            };
+        }
+    }
+
+    /// <summary>Převede spotřebu Gemini na společný typ.</summary>
+    /// <param name="usage">Spotřeba z odpovědi Gemini.</param>
+    /// <returns>Spotřeba, nebo <c>null</c>, když chybí.</returns>
+    private static UsageDetails? ToUsageDetails(GenerateContentResponseUsageMetadata? usage)
+    {
+        if (usage is null)
+        {
+            return null;
+        }
+
+        var details = new UsageDetails
+        {
+            InputTokenCount = usage.PromptTokenCount,
+            CachedInputTokenCount = usage.CachedContentTokenCount,
+            OutputTokenCount = usage.CandidatesTokenCount,
+            ReasoningTokenCount = usage.ThoughtsTokenCount,
+            TotalTokenCount = usage.TotalTokenCount,
+        };
+
+        if (usage.ToolUsePromptTokenCount is { } toolTokens)
+        {
+            details.AdditionalCounts = new AdditionalPropertiesDictionary<long> { ["ToolUsePromptTokenCount"] = toolTokens };
+        }
+
+        return details;
     }
 
     private static string Truncate(string value) => value.Length > 1500 ? value[..1500] + "…" : value;

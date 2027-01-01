@@ -1,0 +1,130 @@
+@model UsageIndexViewModel
+
+<zone Name="Title"><h1>@T["AI usage"]</h1></zone>
+
+<p class="text-muted">@T["Tokens used by modules that call AI through AI Core. Numbers come from the responses of the providers and appear here after the request finishes. The invoice of the provider is decisive for billing."]</p>
+
+<div class="btn-group mb-3" role="group" aria-label="@T["Period"]">
+    @foreach (var days in UsageIndexViewModel.AllowedDays)
+    {
+        <a asp-action="Index" asp-route-days="@days"
+           class="btn btn-sm @(days == Model.Days ? "btn-primary" : "btn-outline-secondary")"
+           aria-current="@(days == Model.Days ? "true" : null)">@T["Last {0} days", days]</a>
+    }
+</div>
+<p class="small text-muted">@Model.From.ToString("d") – @Model.To.ToString("d")</p>
+
+@if (Model.Modules.Count == 0)
+{
+    <div class="alert alert-info">@T["No AI usage has been recorded in this period."]</div>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+            <div class="text-muted small">@T["Total tokens"]</div>
+            <div class="fs-4">@Model.Totals.TotalTokens.ToString("N0")</div>
+        </div></div></div>
+        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+            <div class="text-muted small">@T["Input tokens"]</div>
+            <div class="fs-4">@Model.Totals.InputTokens.ToString("N0")</div>
+        </div></div></div>
+        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+            <div class="text-muted small">@T["Output tokens"]</div>
+            <div class="fs-4">@Model.Totals.OutputTokens.ToString("N0")</div>
+        </div></div></div>
+        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+            <div class="text-muted small">@T["Requests"]</div>
+            <div class="fs-4">@Model.Totals.Requests.ToString("N0")</div>
+        </div></div></div>
+    </div>
+
+    @if (Model.Totals.RequestsWithoutUsage > 0)
+    {
+        <div class="alert alert-warning">@T["Requests without token data: {0}. The provider did not report their usage (typically image generators, some embedding models and interrupted answers), so the real usage is higher.", Model.Totals.RequestsWithoutUsage.ToString("N0")]</div>
+    }
+
+    <h2 class="h4">@T["By module"]</h2>
+    <div class="table-responsive mb-4">
+        <table class="table table-sm align-middle">
+            <thead>
+                <tr>
+                    <th>@T["Module / model"]</th>
+                    <th class="text-end">@T["Requests"]</th>
+                    <th class="text-end">@T["Without data"]</th>
+                    <th class="text-end">@T["Input tokens"]</th>
+                    <th class="text-end">@T["Output tokens"]</th>
+                    <th class="text-end">@T["Total tokens"]</th>
+                    <th class="text-end">@T["Share"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var module in Model.Modules)
+                {
+                    <tr class="table-light fw-semibold">
+                        <td>
+                            @module.ModuleName
+                            @if (module.ModuleName != module.ModuleId)
+                            {
+                                <span class="small text-muted fw-normal">@module.ModuleId</span>
+                            }
+                        </td>
+                        <td class="text-end">@module.Totals.Requests.ToString("N0")</td>
+                        <td class="text-end">@module.Totals.RequestsWithoutUsage.ToString("N0")</td>
+                        <td class="text-end">@module.Totals.InputTokens.ToString("N0")</td>
+                        <td class="text-end">@module.Totals.OutputTokens.ToString("N0")</td>
+                        <td class="text-end">@module.Totals.TotalTokens.ToString("N0")</td>
+                        <td class="text-end">@(Model.Totals.TotalTokens == 0 ? "–" : ((double)module.Totals.TotalTokens / Model.Totals.TotalTokens).ToString("P1"))</td>
+                    </tr>
+                    @foreach (var item in module.Models)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <code>@item.ModelName</code>
+                                <span class="badge bg-light text-dark border">@(item.ModelType switch { AIModelType.Embedding => T["Embeddings"], AIModelType.Image => T["Images"], _ => T["Chat"] })</span>
+                                @if (item.IsBatch)
+                                {
+                                    <span class="badge bg-secondary">@T["Batch"]</span>
+                                }
+                                <span class="small text-muted">@item.ConnectionDisplayName</span>
+                            </td>
+                            <td class="text-end">@item.Totals.Requests.ToString("N0")</td>
+                            <td class="text-end">@item.Totals.RequestsWithoutUsage.ToString("N0")</td>
+                            <td class="text-end">@item.Totals.InputTokens.ToString("N0")</td>
+                            <td class="text-end">@item.Totals.OutputTokens.ToString("N0")</td>
+                            <td class="text-end">@item.Totals.TotalTokens.ToString("N0")</td>
+                            <td></td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="h4">@(Model.ByMonth ? T["By month"] : T["By day"])</h2>
+    <div class="table-responsive">
+        <table class="table table-sm table-hover">
+            <thead>
+                <tr>
+                    <th>@(Model.ByMonth ? T["Month"] : T["Day"])</th>
+                    <th class="text-end">@T["Requests"]</th>
+                    <th class="text-end">@T["Input tokens"]</th>
+                    <th class="text-end">@T["Output tokens"]</th>
+                    <th class="text-end">@T["Total tokens"]</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var period in Model.Periods)
+                {
+                    <tr>
+                        <td>@period.Label</td>
+                        <td class="text-end">@period.Totals.Requests.ToString("N0")</td>
+                        <td class="text-end">@period.Totals.InputTokens.ToString("N0")</td>
+                        <td class="text-end">@period.Totals.OutputTokens.ToString("N0")</td>
+                        <td class="text-end">@period.Totals.TotalTokens.ToString("N0")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

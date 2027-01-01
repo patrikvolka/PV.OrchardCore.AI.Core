@@ -12,6 +12,7 @@ public sealed partial class AIBatchManager(
     IAIConnectionStore store,
     IEnumerable<IAIProvider> providers,
     IEnumerable<IAIBatchResultHandler> handlers,
+    IAIUsageRecorder usageRecorder,
     IDistributedLock distributedLock,
     IClock clock,
     ILogger<AIBatchManager> logger) : IAIBatchManager
@@ -239,11 +240,12 @@ public sealed partial class AIBatchManager(
             return;
         }
 
+        var counter = new ResultCounter();
+
         try
         {
             job.HandlerAttempts++;
 
-            var counter = new ResultCounter();
             var results = CountResultsAsync(batchProvider.GetResultsAsync(resolved.Context, handle, cancellationToken), counter, cancellationToken);
 
             await handler.HandleResultsAsync(job, results, cancellationToken);
@@ -257,6 +259,8 @@ public sealed partial class AIBatchManager(
                 ? $"The provider returned only {counter.Count} of {job.RequestCount} results."
                 : null;
 
+            RecordUsage(job, handler, counter);
+
             logger.LogInformation("Results of the AI batch {JobId} were processed by the handler {Handler}.", job.Id, job.HandlerName);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
@@ -269,8 +273,33 @@ public sealed partial class AIBatchManager(
                 job.Status = AIBatchJobStatus.Failed;
                 job.CompletedUtc = now;
                 job.OrderedCustomIds = null;
+
+                // Poskytovatel dávku účtuje, i když ji modul nezpracoval.
+                RecordUsage(job, handler, counter);
             }
         }
+    }
+
+    /// <summary>
+    /// Zaznamená spotřebu dávky. Volá se až po posledním pokusu o zpracování, aby se při opakování nezapočítala víckrát.
+    /// </summary>
+    private void RecordUsage(AIBatchJob job, IAIBatchResultHandler handler, ResultCounter counter)
+    {
+        if (counter.Count == 0)
+        {
+            return;
+        }
+
+        usageRecorder.Record(new AIUsageEntry(
+            AIClientFactory.GetModuleId(handler.GetType().Assembly),
+            job.ConnectionName,
+            job.ModelName,
+            job.Type,
+            IsBatch: true,
+            counter.Count,
+            counter.WithoutUsage,
+            counter.InputTokens,
+            counter.OutputTokens));
     }
 
     private async Task FailAsync(AIBatchJob job, DateTime now, string error, CancellationToken cancellationToken)
@@ -329,6 +358,18 @@ public sealed partial class AIBatchManager(
         await foreach (var result in source.WithCancellation(cancellationToken))
         {
             counter.Count++;
+
+            if (AIUsageTokens.Read(result.Usage) is { } tokens)
+            {
+                counter.InputTokens += tokens.Input;
+                counter.OutputTokens += tokens.Output;
+            }
+            else if (result.Succeeded)
+            {
+                // Selhané požadavky se neúčtují, chybějící spotřeba u nich nevadí.
+                counter.WithoutUsage++;
+            }
+
             yield return result;
         }
 
@@ -345,6 +386,12 @@ public sealed partial class AIBatchManager(
         public int Count { get; set; }
 
         public bool Completed { get; set; }
+
+        public int WithoutUsage { get; set; }
+
+        public long InputTokens { get; set; }
+
+        public long OutputTokens { get; set; }
     }
 
     private static void ValidateCustomIds(IReadOnlyList<string> customIds, string paramName)

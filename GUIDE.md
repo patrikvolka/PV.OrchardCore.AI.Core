@@ -78,6 +78,17 @@ The tests call the real service, so they are charged as normal use.
 
 **Settings → Artificial Intelligence → Batches** shows the bulk jobs submitted by modules. Their status is checked every 5 minutes and finished batches stay listed for 30 days. To stop a running batch, click **Cancel**. Results of requests that are already finished will still be delivered.
 
+### Usage
+
+**Settings → Artificial Intelligence → Usage** shows how many tokens the modules used in the last 7, 30, 90 or 365 days. Tokens are the units providers charge by; one is roughly a part of a word.
+
+- **By module** lists each module and the models it used. Tests from the **Test** page are listed under **AI Core**.
+- **By day** shows the course over time. The 365-day view is by month.
+- The **Batch** label marks bulk processing, which is usually cheaper.
+- **Without data** is the number of requests for which the provider did not report tokens, so the real usage is higher.
+
+Counting starts when this version is installed. Earlier use is not included. The page shows no prices; for payments, the provider's invoice is decisive.
+
 ## 6. Common tasks
 
 - **Replacing a key:** click **Edit** at the connection, enter the new key and save. An empty field keeps the current key.
@@ -100,6 +111,7 @@ The **Administrator** role has access automatically. Give access to another role
 | A module says **No suitable AI model is enabled** | Enable a model of the right type and tick the capabilities the module needs. |
 | A module says **The selected AI model is no longer enabled** | Enable the model again, or choose another one in the module. |
 | **Not offered** label at a model | The provider no longer offers the model. Choose a replacement in the modules. |
+| A module is missing in **Usage** | It has not used AI in the chosen period, or it does not call AI through AI Core. |
 | The answer times out | Increase **Timeout (seconds)** or use a faster model. |
 | **Batches** is ticked but submitting a batch fails | The service does not support bulk processing, which is common for local servers. Untick the capability. |
 | A batch is **Waiting for the module** | The module that submitted it is disabled. The results are processed after you enable it. |

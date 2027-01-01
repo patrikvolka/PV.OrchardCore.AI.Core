@@ -171,6 +171,16 @@ U OpenAI-kompatibilního endpointu správce schopnost zapne jen tehdy, když end
 
 Úloha na pozadí **AI batch processing** kontroluje stav každých 5 minut (na farmě jen jedna instance díky distribuovanému zámku). Přehled a rušení dávek: **Nastavení → Umělá inteligence → Dávky**. Rozběhnutá dávka se dokončí i tehdy, když správce mezitím model zakáže. Když je modul s handlerem vypnutý, výsledky počkají, dokud se modul znovu nezapne.
 
+## Statistika spotřeby
+
+Klienti z `IAIClientFactory` i dávky se měří automaticky, v modulech není potřeba nic měnit. Výsledky jsou v **Nastavení → Umělá inteligence → Spotřeba**.
+
+- **Modul:** spotřeba se připíše modulu, z jehož sestavení se továrna volá. U dávek rozhoduje sestavení handleru výsledků. Když AI volá sdílená knihovna za jiný modul, předejte ID modulu: `GetChatClientAsync(modelId, "MujModul")`. Přetížení existuje i pro embeddingy a obrázky.
+- **Tokeny:** čísla hlášená poskytovatelem. Vstup zahrnuje tokeny z cache, výstup i uvažování modelu. Volání bez tohoto údaje se počítají zvlášť. Neúspěšná volání se nepočítají.
+- **Uložení:** denní součty v tabulce `PV_AIUsageDaily`, den podle časového pásma webu. Zapisují se v odložené úloze po skončení požadavku a nemažou se. Z kódu se čtou přes `IAIUsageStore`.
+- **Omezení:** klient se musí použít ve stejném scope Orchard Core, ve kterém vznikl, jinak se spotřeba ztratí. Přerušená streamovaná odpověď nemá údaj o tokenech. Dávky se počítají ke dni zpracování výsledků, a to v rozsahu, který handler přečetl.
+- **Vlastní poskytovatel dávek** má vyplnit `AIBatchResult.Usage`.
+
 ## Lokalizace
 
 Zdrojový překlad je v `PV.OrchardCore.AI.Core/Localization/cs/PV.OrchardCore.AI.Core.cs.po`. Hostitelská aplikace ho načítá ze své složky `Localization/cs`, soubor je proto potřeba do ní zkopírovat.
@@ -178,9 +188,9 @@ Zdrojový překlad je v `PV.OrchardCore.AI.Core/Localization/cs/PV.OrchardCore.A
 ## Zatím chybí
 
 - Google přes Vertex AI (přihlášení servisním účtem Google Cloud); zatím jen Gemini Developer API s klíčem,
-- přehled, které moduly model používají (varování před zakázáním),
+- přehled, které moduly mají model vybraný (varování před zakázáním); statistika spotřeby ukazuje jen moduly, které ho už volaly,
 - událost při změně embeddingového modelu (kvůli přeindexování),
-- logování / telemetrie volání.
+- ceny ve statistice spotřeby (počítají se jen tokeny) a záznam jednotlivých volání.
 
 ## Vývoj
 
