@@ -8,7 +8,7 @@ namespace PV.OrchardCore.AI.Core;
 /// </summary>
 public sealed class ResourceManagementOptionsConfiguration : IConfigureOptions<ResourceManagementOptions>
 {
-    private const string Version = "3.0.1";
+    private const string Version = "3.0.2";
 
     private static readonly ResourceManifest _manifest = CreateManifest();
 

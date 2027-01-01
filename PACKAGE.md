@@ -1,6 +1,6 @@
 # PV AI Core for Orchard Core
 
-Shared AI access for [Orchard Core](https://orchardcore.net/) 3.0.1 modules (.NET 10). Administrators set up connections and enable models in one place; modules call them through the standard `Microsoft.Extensions.AI` interfaces. On its own, the module adds no AI features to the website.
+Shared AI access for [Orchard Core](https://orchardcore.net/) 3.0.2 modules (.NET 10). Administrators set up connections and enable models in one place; modules call them through the standard `Microsoft.Extensions.AI` interfaces. On its own, the module adds no AI features to the website.
 
 ## Features
 

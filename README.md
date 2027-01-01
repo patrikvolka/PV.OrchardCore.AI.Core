@@ -39,7 +39,7 @@ Reports of your experience are welcome in [Issues](https://github.com/patrikvolk
 
 ## Requirements
 
-- Orchard Core **3.0.1**
+- Orchard Core **3.0.2**
 - .NET **10**
 
 The module version follows the Orchard Core version it is built for.

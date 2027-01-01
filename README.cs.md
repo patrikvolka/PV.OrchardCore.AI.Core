@@ -10,7 +10,7 @@
 
 `PV.OrchardCore.AI.Core` a `PatrikVolka.OrchardCore.AI.Core` je stejný modul: první je název projektu a ID funkce v Orchard Core, druhý ID balíčku na nuget.org, kde je předpona `PV.` rezervovaná. Modul je zdarma pod licencí MIT a nepotřebuje licenční klíč.
 
-Modul pro [Orchard Core](https://orchardcore.net) 3.0.1 (.NET 10) pro správu připojení k AI poskytovatelům a katalog povolených modelů. Ostatní moduly AI nevolají napřímo: nabízejí jen modely povolené tady a klienta si nechají vytvořit přes `IAIClientFactory`.
+Modul pro [Orchard Core](https://orchardcore.net) 3.0.2 (.NET 10) pro správu připojení k AI poskytovatelům a katalog povolených modelů. Ostatní moduly AI nevolají napřímo: nabízejí jen modely povolené tady a klienta si nechají vytvořit přes `IAIClientFactory`.
 
 Návod pro administrátory je v [NAVOD.md](NAVOD.md).
 
